@@ -1,7 +1,7 @@
 {
-  "name": "Pettalk — แปลภาษาหมาแมว AI",
+  "name": "Pettalk — AI Pet Translator",
   "short_name": "Pettalk",
-  "description": "อ่านปาก ภาษากาย และเสียงร้องของน้องหมา-น้องแมวด้วย AI พร้อมเส้น AR Motion Tracking",
+  "description": "AI pet lip-reading, body language & vocal translator with AR Face Motion Tracking",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#FFF9F5",

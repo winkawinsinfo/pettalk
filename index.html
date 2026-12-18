@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Pettalk" />
   <meta name="theme-color" content="#FFF9F5" />
-  <title>Pettalk — แปลภาษาหมาแมว AI</title>
+  <title>Pettalk — AI Pet Translator</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -52,7 +52,7 @@
       min-height: 100%;
       background: var(--bg);
       color: var(--ink);
-      font-family: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans Thai', sans-serif;
       -webkit-font-smoothing: antialiased;
       overscroll-behavior-y: none;
     }
@@ -105,7 +105,7 @@
     }
 
     .brand-title {
-      font-family: 'Fredoka', 'Noto Sans Thai', sans-serif;
+      font-family: 'Fredoka', -apple-system, sans-serif;
       font-size: 22px;
       font-weight: 700;
       letter-spacing: -0.3px;
@@ -555,6 +555,50 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Result Language Header Bar */
+    .result-lang-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .result-lang-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      letter-spacing: 0.2px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: #FBF1EB;
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn.active {
+      background: #fff;
+      color: var(--coral-deep);
+      box-shadow: 0 2px 6px rgba(45, 38, 36, 0.1);
+    }
+
     .hero-result {
       display: flex;
       align-items: center;
@@ -607,10 +651,11 @@
     }
 
     .conf-caption {
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
       color: var(--ink-soft);
       margin-top: 2px;
+      text-transform: uppercase;
     }
 
     .emotion-meta {
@@ -1017,12 +1062,12 @@
         </div>
         <div>
           <div class="brand-title">Pettalk</div>
-          <div class="brand-sub">อ่านปาก & ภาษากาย หมาแมว AI</div>
+          <div class="brand-sub">AI Pet Lip & Body Language Translator</div>
         </div>
       </div>
-      <div class="status-pill" id="aiStatusPill" title="สถานะ AI บนเครื่อง Mac">
+      <div class="status-pill" id="aiStatusPill" title="Local Mac AI Status">
         <span class="status-dot"></span>
-        <span id="aiStatusText">กำลังเช็ก AI...</span>
+        <span id="aiStatusText">Checking AI...</span>
       </div>
     </header>
 
@@ -1032,23 +1077,23 @@
       <section class="card profile-card" id="profileCard">
         <button type="button" class="profile-toggle" id="profileToggle">
           <div class="profile-left">
-            <div class="profile-badge" id="profileEmoji">🐶</div>
+            <div class="profile-badge" id="profileEmoji">🐾</div>
             <div>
-              <div class="profile-title" id="profileSummaryTitle">ข้อมูลน้อง (ไม่บังคับ)</div>
-              <div class="profile-meta" id="profileSummaryMeta">แตะเพื่อใส่ชื่อ & สายพันธุ์ ช่วยให้แปลตรงนิสัยขึ้น</div>
+              <div class="profile-title" id="profileSummaryTitle">Pet Profile (Optional)</div>
+              <div class="profile-meta" id="profileSummaryMeta">Tap to add name & breed for smarter translations</div>
             </div>
           </div>
           <span class="chevron">▼</span>
         </button>
         <div class="profile-body">
           <div class="species-pills" id="speciesPills">
-            <button type="button" class="species-btn active" data-species="auto">✨ อัตโนมัติ</button>
-            <button type="button" class="species-btn" data-species="สุนัข">🐶 น้องหมา</button>
-            <button type="button" class="species-btn" data-species="แมว">🐱 น้องแมว</button>
+            <button type="button" class="species-btn active" data-species="auto">✨ Auto</button>
+            <button type="button" class="species-btn" data-species="Dog">🐶 Dog</button>
+            <button type="button" class="species-btn" data-species="Cat">🐱 Cat</button>
           </div>
           <div class="input-row">
-            <input type="text" class="field-input" id="petNameInput" placeholder="ชื่อน้อง เช่น โมจิ, บราวนี่" maxlength="30" />
-            <input type="text" class="field-input" id="petBreedInput" placeholder="สายพันธุ์ เช่น คอร์กี้, สกอตติช" maxlength="35" />
+            <input type="text" class="field-input" id="petNameInput" placeholder="Name (e.g. Mochi)" maxlength="30" />
+            <input type="text" class="field-input" id="petBreedInput" placeholder="Breed (e.g. Corgi)" maxlength="35" />
           </div>
         </div>
       </section>
@@ -1062,30 +1107,30 @@
 
         <div class="dropzone" id="dropzone">
           <div class="drop-paw">📸</div>
-          <div class="drop-title">อัปโหลดรูป หรือ คลิปน้องหมา-แมว</div>
-          <div class="drop-sub">เลือกจากคลังรูป iPhone หรือถ่ายสดได้เลย<br/>แนะนำคลิปสั้น 3–15 วินาที เห็นหน้า-ปากชัดๆ</div>
+          <div class="drop-title">Upload Pet Photo or Video</div>
+          <div class="drop-sub">Choose from iPhone Photos or record live<br/>A 3–15s clip with a clear face & mouth works best</div>
           <div class="upload-actions">
-            <span class="pill-tag">🖼️ รูปภาพ</span>
-            <span class="pill-tag">🎬 คลิปวิดีโอ + เสียง</span>
+            <span class="pill-tag">🖼️ Photo</span>
+            <span class="pill-tag">🎬 Video + Audio</span>
             <span class="pill-tag">🎯 AR Face Tracking</span>
           </div>
         </div>
 
         <div class="media-stage" id="mediaStage">
-          <img id="previewImg" alt="ภาพสัตว์เลี้ยง" class="hidden" />
-          <video id="previewVideo" playsinline webkit-playsinline controls loop muted="false" class="hidden"></video>
+          <img id="previewImg" alt="Pet preview" class="hidden" />
+          <video id="previewVideo" playsinline webkit-playsinline controls loop class="hidden"></video>
           <canvas id="arCanvas"></canvas>
 
           <div class="stage-overlay-top">
-            <button type="button" class="hud-chip ar-on" id="arToggleBtn">🎯 AR Tracking: เปิด</button>
-            <button type="button" class="hud-chip" id="changeMediaBtn">เปลี่ยนไฟล์</button>
+            <button type="button" class="hud-chip ar-on" id="arToggleBtn">🎯 AR Tracking: ON</button>
+            <button type="button" class="hud-chip" id="changeMediaBtn">Change</button>
           </div>
 
           <div class="scan-banner" id="scanBanner">
             <div class="scan-spinner"></div>
             <div>
-              <div class="scan-text" id="scanStatusText">กำลังสแกนใบหน้าและปากน้อง...</div>
-              <div class="scan-sub">Antigravity AI กำลังวิเคราะห์ภาษากายและเสียง</div>
+              <div class="scan-text" id="scanStatusText">Scanning pet face & mouth...</div>
+              <div class="scan-sub">Antigravity AI is analyzing body language & sound</div>
             </div>
           </div>
         </div>
@@ -1093,15 +1138,24 @@
         <div class="stage-footer" id="stageFooter">
           <button type="button" class="btn-primary" id="analyzeBtn">
             <span>🐾</span>
-            <span id="analyzeBtnText">แปลภาษาน้องเลย!</span>
+            <span id="analyzeBtnText">Translate My Pet!</span>
           </button>
-          <button type="button" class="btn-secondary" id="resetStageBtn" title="ล้างไฟล์">✕</button>
+          <button type="button" class="btn-secondary" id="resetStageBtn" title="Clear media">✕</button>
         </div>
       </section>
 
       <!-- AI Result Card -->
       <section class="result-wrap" id="resultWrap">
         <div class="card">
+          <!-- Result Language Selector (EN / TH) -->
+          <div class="result-lang-bar">
+            <span class="result-lang-label">Analysis Language</span>
+            <div class="lang-toggle" role="group" aria-label="Analysis language">
+              <button type="button" class="lang-btn active" id="langEnBtn" data-lang="en">🇺🇸 English</button>
+              <button type="button" class="lang-btn" id="langThBtn" data-lang="th">🇹🇭 ภาษาไทย</button>
+            </div>
+          </div>
+
           <div class="hero-result">
             <div class="conf-ring-wrap">
               <svg viewBox="0 0 80 80">
@@ -1110,29 +1164,29 @@
               </svg>
               <div class="conf-ring-label">
                 <span class="conf-pct" id="confPct">0%</span>
-                <span class="conf-caption">ความมั่นใจ</span>
+                <span class="conf-caption">Confidence</span>
               </div>
             </div>
 
             <div class="emotion-meta">
               <div class="pet-chip-row">
-                <span class="pet-chip" id="resPetType">🐶 สุนัข</span>
-                <span class="pet-chip breed" id="resBreed">ไม่ระบุสายพันธุ์</span>
+                <span class="pet-chip" id="resPetType">🐶 Dog</span>
+                <span class="pet-chip breed" id="resBreed">Mixed / Unknown</span>
               </div>
-              <div class="emotion-title" id="resEmotion">🐾 กำลังสื่อสาร</div>
+              <div class="emotion-title" id="resEmotion">🐾 Communicating</div>
               <div class="conf-reason" id="resConfReason">-</div>
             </div>
           </div>
 
           <!-- Mode Switch -->
           <div class="mode-switch">
-            <button type="button" class="mode-btn active" id="modeFunBtn" data-mode="fun">🎭 พากย์เสียงสนุกๆ</button>
-            <button type="button" class="mode-btn" id="modeBehBtn" data-mode="behaviorist">🩺 นักพฤติกรรมสัตว์</button>
+            <button type="button" class="mode-btn active" id="modeFunBtn" data-mode="fun">🎭 Fun Dubbing</button>
+            <button type="button" class="mode-btn" id="modeBehBtn" data-mode="behaviorist">🩺 Behaviorist</button>
           </div>
 
           <!-- Fun Mode Panel -->
           <div class="fun-bubble" id="panelFun">
-            <div class="fun-vibe" id="resFunVibe">สายอ้อนตัวจริง ✨</div>
+            <div class="fun-vibe" id="resFunVibe">Pro Charm Mode ✨</div>
             <div class="fun-quote" id="resFunQuote">“...”</div>
           </div>
 
@@ -1140,19 +1194,19 @@
           <div class="beh-panel hidden" id="panelBeh">
             <div class="beh-headline" id="resBehHeadline">-</div>
             <div class="beh-detail" id="resBehDetail">-</div>
-            <div class="care-tip" id="resCareTip">💡 คำแนะนำ: -</div>
+            <div class="care-tip" id="resCareTip">💡 Tip: -</div>
           </div>
 
           <!-- Body Language Cues -->
           <div style="margin-top: 16px;">
-            <h3 class="section-heading">🔎 จุดสังเกตที่ AI ตรวจจับได้</h3>
+            <h3 class="section-heading">🔎 Detected Signals</h3>
             <div class="cues-grid" id="cuesGrid"></div>
           </div>
 
           <!-- Share & New Actions -->
           <div class="share-bar">
-            <button type="button" class="btn-share card-btn" id="shareCardBtn">✨ บันทึก / แชร์การ์ด</button>
-            <button type="button" class="btn-share new-btn" id="newUploadBtn">📸 แปลคลิปใหม่</button>
+            <button type="button" class="btn-share card-btn" id="shareCardBtn">✨ Save / Share Card</button>
+            <button type="button" class="btn-share new-btn" id="newUploadBtn">📸 New Clip</button>
           </div>
         </div>
       </section>
@@ -1162,19 +1216,19 @@
     <section id="tabHistory" class="tab-view">
       <div class="card" style="padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;">
         <div>
-          <div style="font-size: 15px; font-weight: 800;">🕘 ประวัติคำแปลย้อนหลัง</div>
-          <div style="font-size: 11.5px; color: var(--ink-soft);">บันทึกไว้ในเครื่อง iPhone ของคุณ (สูงสุด 30 รายการ)</div>
+          <div style="font-size: 15px; font-weight: 800;">🕘 Translation History</div>
+          <div style="font-size: 11.5px; color: var(--ink-soft);">Saved locally on your device (up to 30 items)</div>
         </div>
-        <button type="button" class="btn-secondary" id="clearHistoryBtn" style="padding: 7px 11px; font-size: 12px;">ล้างทั้งหมด</button>
+        <button type="button" class="btn-secondary" id="clearHistoryBtn" style="padding: 7px 11px; font-size: 12px;">Clear All</button>
       </div>
       <div id="historyContainer"></div>
     </section>
   </div>
 
   <!-- Bottom Tab Bar -->
-  <nav class="bottom-nav" aria-label="เมนูหลัก">
-    <button type="button" class="nav-btn active" data-tab="translate">🐾 แปลภาษา</button>
-    <button type="button" class="nav-btn" data-tab="history">🕘 ประวัติ (<span id="historyCount">0</span>)</button>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button type="button" class="nav-btn active" data-tab="translate">🐾 Translate</button>
+    <button type="button" class="nav-btn" data-tab="history">🕘 History (<span id="historyCount">0</span>)</button>
   </nav>
 
   <script>
@@ -1184,25 +1238,24 @@
       const API_BASE = 'https://n8n.winkawins.win/webhook';
       const ANALYZE_URL = `${API_BASE}/pettalk-analyze`;
       const PING_URL = `${API_BASE}/pettalk-ping`;
-      const MAX_DIRECT_VIDEO_BYTES = 10 * 1024 * 1024; // 10 MB direct video; larger clips auto-extract 2x2 motion sequence
+      const MAX_DIRECT_VIDEO_BYTES = 10 * 1024 * 1024;
       const STORAGE_PROFILE_KEY = 'pettalk_profile_v1';
       const STORAGE_HISTORY_KEY = 'pettalk_history_v1';
+      const STORAGE_LANG_KEY = 'pettalk_result_lang_v1';
 
       const state = {
-        mediaType: null, // 'image' | 'video'
+        mediaType: null,
         mediaFile: null,
         mediaUrl: null,
-        preparedBase64: null,
-        preparedMime: 'image/jpeg',
         isStoryboard: false,
         thumbDataUrl: null,
         scanning: false,
         arEnabled: true,
-        activeMode: 'fun', // 'fun' | 'behaviorist'
+        activeMode: 'fun',
+        resultLang: 'en', // 'en' | 'th'
         result: null,
         profile: { species: 'auto', name: '', breed: '' },
         history: [],
-        // AR & Optical Flow tracker state
         rafId: null,
         scanStartTs: 0,
         scanMsgTimer: null,
@@ -1217,7 +1270,6 @@
 
       const flowCtx = state.flowCanvas.getContext('2d', { willReadFrequently: true });
 
-      // DOM elements
       const $ = (id) => document.getElementById(id);
       const els = {
         toast: $('toast'),
@@ -1247,6 +1299,8 @@
         analyzeBtnText: $('analyzeBtnText'),
         resetStageBtn: $('resetStageBtn'),
         resultWrap: $('resultWrap'),
+        langEnBtn: $('langEnBtn'),
+        langThBtn: $('langThBtn'),
         confRingFg: $('confRingFg'),
         confPct: $('confPct'),
         resPetType: $('resPetType'),
@@ -1291,6 +1345,36 @@
         els.noticeBox.textContent = msg;
       }
 
+      // Helper: get localized block from bilingual result (with fallback for older single-lang history)
+      function getLocalizedBlock(data, lang = state.resultLang) {
+        if (!data) return null;
+        if (data[lang] && typeof data[lang] === 'object') {
+          return data[lang];
+        }
+        if (data.en && typeof data.en === 'object') return data.en;
+        if (data.th && typeof data.th === 'object') return data.th;
+        // Legacy v1 single-language history fallback
+        return {
+          pet_type_label: data.pet_type_th || 'Pet',
+          breed_guess: data.breed_guess || 'Unknown',
+          emotion: data.emotion || 'Communicating',
+          confidence_reason: data.confidence_reason || '',
+          behaviorist_mode: data.behaviorist_mode || {},
+          fun_mode: data.fun_mode || {},
+          cues: (data.cues || []).map((c) => ({
+            part: c.part,
+            label: c.label || c.label_th || 'Signal',
+            status: c.status,
+            meaning: c.meaning,
+          })),
+          landmark_labels: {
+            left_ear: data.landmarks?.left_ear?.label || '',
+            right_ear: data.landmarks?.right_ear?.label || '',
+            mouth: data.landmarks?.mouth?.label || '',
+          },
+        };
+      }
+
       // ---- 1. AI Online Health Check ----
       async function checkAiOnline() {
         try {
@@ -1300,22 +1384,33 @@
           clearTimeout(t);
           if (res.ok) {
             els.aiStatusPill.className = 'status-pill online';
-            els.aiStatusText.textContent = 'AI พร้อมแปลแล้ว';
+            els.aiStatusText.textContent = 'AI Ready';
             return true;
           }
         } catch (_) {}
         els.aiStatusPill.className = 'status-pill offline';
-        els.aiStatusText.textContent = 'น้อง AI กำลังงีบ';
+        els.aiStatusText.textContent = 'AI Napping';
         return false;
       }
 
-      // ---- 2. Pet Profile Persistence ----
-      function loadProfile() {
+      // ---- 2. Pet Profile & Result Language Persistence ----
+      function loadPreferences() {
+        try {
+          const savedLang = localStorage.getItem(STORAGE_LANG_KEY);
+          if (savedLang === 'en' || savedLang === 'th') {
+            state.resultLang = savedLang;
+          }
+        } catch (_) {}
+        updateLangButtons();
+
         try {
           const saved = JSON.parse(localStorage.getItem(STORAGE_PROFILE_KEY) || 'null');
           if (saved && typeof saved === 'object') {
+            let sp = saved.species || 'auto';
+            if (sp === 'สุนัข') sp = 'Dog';
+            if (sp === 'แมว') sp = 'Cat';
             state.profile = {
-              species: saved.species || 'auto',
+              species: sp,
               name: saved.name || '',
               breed: saved.breed || '',
             };
@@ -1340,18 +1435,35 @@
         els.speciesPills.querySelectorAll('.species-btn').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.species === species);
         });
-        els.profileEmoji.textContent = species === 'แมว' ? '🐱' : species === 'สุนัข' ? '🐶' : '🐾';
+        els.profileEmoji.textContent = species === 'Cat' ? '🐱' : species === 'Dog' ? '🐶' : '🐾';
         if (name || breed || species !== 'auto') {
           const parts = [];
-          if (name) parts.push(`น้อง${name}`);
+          if (name) parts.push(name);
           if (species !== 'auto') parts.push(species);
           if (breed) parts.push(breed);
           els.profileSummaryTitle.textContent = parts.join(' • ');
-          els.profileSummaryMeta.textContent = 'แตะเพื่อแก้ไขข้อมูลน้อง';
+          els.profileSummaryMeta.textContent = 'Tap to edit pet profile';
         } else {
-          els.profileSummaryTitle.textContent = 'ข้อมูลน้อง (ไม่บังคับ)';
-          els.profileSummaryMeta.textContent = 'แตะเพื่อใส่ชื่อ & สายพันธุ์ ช่วยให้แปลตรงนิสัยขึ้น';
+          els.profileSummaryTitle.textContent = 'Pet Profile (Optional)';
+          els.profileSummaryMeta.textContent = 'Tap to add name & breed for smarter translations';
         }
+      }
+
+      function updateLangButtons() {
+        els.langEnBtn.classList.toggle('active', state.resultLang === 'en');
+        els.langThBtn.classList.toggle('active', state.resultLang === 'th');
+      }
+
+      function setResultLang(lang) {
+        state.resultLang = lang === 'th' ? 'th' : 'en';
+        try {
+          localStorage.setItem(STORAGE_LANG_KEY, state.resultLang);
+        } catch (_) {}
+        updateLangButtons();
+        if (state.result) {
+          renderResult(state.result, false);
+        }
+        renderHistory();
       }
 
       // ---- 3. Media Processing (iPhone Photo & Video) ----
@@ -1413,7 +1525,6 @@
               const col = idx % 2;
               const row = Math.floor(idx / 2);
               gctx.drawImage(videoEl, col * cw, row * ch, cw, ch);
-              // Subtle frame badge
               gctx.fillStyle = 'rgba(0,0,0,0.55)';
               gctx.fillRect(col * cw + 8, row * ch + 8, 54, 24);
               gctx.fillStyle = '#fff';
@@ -1448,7 +1559,6 @@
         state.mediaFile = file;
         state.mediaType = isVideo ? 'video' : 'image';
         state.mediaUrl = URL.createObjectURL(file);
-        state.preparedBase64 = null;
         state.isStoryboard = false;
         state.baseLandmarks = null;
         state.trackedLandmarks = null;
@@ -1457,6 +1567,7 @@
         els.dropzone.classList.add('hidden');
         els.mediaStage.classList.add('active');
         els.stageFooter.classList.add('active');
+        els.analyzeBtnText.textContent = 'Translate My Pet!';
 
         if (isVideo) {
           els.previewImg.classList.add('hidden');
@@ -1471,7 +1582,7 @@
           };
           if (file.size > MAX_DIRECT_VIDEO_BYTES) {
             showNotice(
-              `คลิปขนาด ${(file.size / 1024 / 1024).toFixed(1)} MB (ไฟล์ 4K/ขนาดใหญ่) ระบบจะดึงภาพต่อเนื่อง 4 เฟรมส่งให้ AI วิเคราะห์อัตโนมัติเพื่อให้ส่งไวบนมือถือครับ`,
+              `Large video (${(file.size / 1024 / 1024).toFixed(1)} MB) — Pettalk will automatically extract a 4-frame motion sequence for fast mobile upload.`,
               'info'
             );
           }
@@ -1499,7 +1610,6 @@
         }
         state.mediaFile = null;
         state.mediaType = null;
-        state.preparedBase64 = null;
         state.baseLandmarks = null;
         state.trackedLandmarks = null;
         state.prevGray = null;
@@ -1578,7 +1688,6 @@
         const v = els.previewVideo;
         if (v.paused || v.ended || v.readyState < 2) return;
 
-        // If video looped back to start, re-anchor landmarks cleanly
         if (state.lastVideoTime > 0 && v.currentTime < state.lastVideoTime - 0.4) {
           state.trackedLandmarks = cloneLandmarks(state.baseLandmarks);
           state.prevGray = null;
@@ -1636,7 +1745,6 @@
             }
           }
 
-          // Apply motion only if significant match improvement, with gentle spring back toward base to prevent drift
           const moveDx = bestSad < zeroSad * 0.9 ? (bestDx / fw) * 0.65 : 0;
           const moveDy = bestSad < zeroSad * 0.9 ? (bestDy / fh) * 0.65 : 0;
           const springX = (basePt.x - pt.x) * 0.04;
@@ -1660,9 +1768,9 @@
         state.prevGray = currGray;
       }
 
-      function drawRoundedPill(ctx, x, y, text, bgColor, borderColor) {
+      function drawRoundedPill(ctx, x, y, text, bgColor, borderColor, maxWOverride) {
         ctx.save();
-        ctx.font = '700 11px "Noto Sans Thai", sans-serif';
+        ctx.font = '700 11px -apple-system, "Noto Sans Thai", sans-serif';
         const padX = 8;
         const h = 22;
         const tw = ctx.measureText(text).width;
@@ -1670,8 +1778,7 @@
         let rx = x - w / 2;
         let ry = y - h / 2;
 
-        // Keep pill inside canvas bounds
-        const maxW = ctx.canvas.width / (Math.min(window.devicePixelRatio || 1, 2));
+        const maxW = maxWOverride || (ctx.canvas.width / (Math.min(window.devicePixelRatio || 1, 2)));
         rx = Math.max(8, Math.min(maxW - w - 8, rx));
         ry = Math.max(44, ry);
 
@@ -1690,78 +1797,27 @@
         ctx.restore();
       }
 
-      function renderARFrame(nowTs) {
-        syncCanvasSize();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const cw = els.arCanvas.width / dpr;
-        const ch = els.arCanvas.height / dpr;
-
-        arCtx.save();
-        arCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        arCtx.clearRect(0, 0, cw, ch);
-
-        const rect = getActiveMediaRect();
-
-        if (state.scanning) {
-          // Scanning laser + corner brackets
-          const elapsed = (nowTs - state.scanStartTs) / 1000;
-          const scanY = rect.y + ((Math.sin(elapsed * 2.4) + 1) / 2) * rect.h;
-
-          // Subtle dark tint + grid
-          const grad = arCtx.createLinearGradient(0, scanY - 38, 0, scanY + 38);
-          grad.addColorStop(0, 'rgba(56, 189, 248, 0)');
-          grad.addColorStop(0.5, 'rgba(56, 189, 248, 0.34)');
-          grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
-          arCtx.fillStyle = grad;
-          arCtx.fillRect(rect.x, scanY - 38, rect.w, 76);
-
-          arCtx.strokeStyle = '#38BDF8';
-          arCtx.lineWidth = 2.2;
-          arCtx.shadowColor = '#38BDF8';
-          arCtx.shadowBlur = 12;
-          arCtx.beginPath();
-          arCtx.moveTo(rect.x + 8, scanY);
-          arCtx.lineTo(rect.x + rect.w - 8, scanY);
-          arCtx.stroke();
-          arCtx.shadowBlur = 0;
-
-          // Pulsing target brackets
-          const bx = rect.x + rect.w * 0.2;
-          const by = rect.y + rect.h * 0.16;
-          const bw = rect.w * 0.6;
-          const bh = rect.h * 0.56;
-          drawBrackets(arCtx, bx, by, bw, bh, 'rgba(255, 255, 255, 0.85)', 20);
-        } else if (state.arEnabled && state.trackedLandmarks && state.result?.detected !== false) {
-          updateOpticalFlow();
-          drawLandmarksOverlay(arCtx, rect, state.trackedLandmarks, nowTs);
-        }
-
-        arCtx.restore();
-      }
-
       function drawBrackets(ctx, x, y, w, h, color, len = 18) {
         ctx.save();
         ctx.strokeStyle = color;
         ctx.lineWidth = 2.4;
         ctx.lineCap = 'round';
         ctx.beginPath();
-        // TL
         ctx.moveTo(x, y + len); ctx.lineTo(x, y); ctx.lineTo(x + len, y);
-        // TR
         ctx.moveTo(x + w - len, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + len);
-        // BL
         ctx.moveTo(x, y + h - len); ctx.lineTo(x, y + h); ctx.lineTo(x + len, y + h);
-        // BR
         ctx.moveTo(x + w - len, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w, y + h - len);
         ctx.stroke();
         ctx.restore();
       }
 
-      function drawLandmarksOverlay(ctx, rect, lm, nowTs = performance.now()) {
+      function drawLandmarksOverlay(ctx, rect, lm, nowTs = performance.now(), maxWOverride) {
+        const loc = getLocalizedBlock(state.result, state.resultLang);
+        const labels = loc?.landmark_labels || {};
+
         const pt = (p) => ({
           x: rect.x + p.x * rect.w,
           y: rect.y + p.y * rect.h,
-          label: p.label || '',
         });
 
         const le = pt(lm.left_ear);
@@ -1779,10 +1835,8 @@
 
         const pulse = 1 + Math.sin(nowTs / 260) * 0.16;
 
-        // 1. Face bounding brackets
         drawBrackets(ctx, fb.x, fb.y, fb.w, fb.h, 'rgba(56, 189, 248, 0.88)', 16);
 
-        // 2. Facial motion mesh lines
         ctx.save();
         ctx.strokeStyle = 'rgba(125, 211, 252, 0.72)';
         ctx.lineWidth = 1.6;
@@ -1801,7 +1855,6 @@
         ctx.setLineDash([]);
         ctx.restore();
 
-        // 3. Landmark nodes
         const drawNode = (p, color, r = 5, ring = false) => {
           ctx.save();
           if (ring) {
@@ -1830,16 +1883,61 @@
         drawNode(re, '#38BDF8', 5.5, true);
         drawNode(mouth, '#FF5A5F', 6, true);
 
-        // 4. Floating AR HUD Callout Pills for Ears & Mouth
-        if (le.label) {
-          drawRoundedPill(ctx, le.x, le.y - 22, `👂 ${le.label}`, 'rgba(14, 116, 144, 0.82)', 'rgba(186, 230, 253, 0.7)');
+        const leLbl = labels.left_ear || lm.left_ear?.label || '';
+        const reLbl = labels.right_ear || lm.right_ear?.label || '';
+        const mLbl = labels.mouth || lm.mouth?.label || '';
+
+        if (leLbl) {
+          drawRoundedPill(ctx, le.x, le.y - 22, `👂 ${leLbl}`, 'rgba(14, 116, 144, 0.82)', 'rgba(186, 230, 253, 0.7)', maxWOverride);
         }
-        if (re.label && re.label !== le.label) {
-          drawRoundedPill(ctx, re.x, re.y - 22, `👂 ${re.label}`, 'rgba(14, 116, 144, 0.82)', 'rgba(186, 230, 253, 0.7)');
+        if (reLbl && reLbl !== leLbl) {
+          drawRoundedPill(ctx, re.x, re.y - 22, `👂 ${reLbl}`, 'rgba(14, 116, 144, 0.82)', 'rgba(186, 230, 253, 0.7)', maxWOverride);
         }
-        if (mouth.label) {
-          drawRoundedPill(ctx, mouth.x, mouth.y + 24, `👄 ${mouth.label}`, 'rgba(225, 29, 72, 0.84)', 'rgba(254, 205, 211, 0.75)');
+        if (mLbl) {
+          drawRoundedPill(ctx, mouth.x, mouth.y + 24, `👄 ${mLbl}`, 'rgba(225, 29, 72, 0.84)', 'rgba(254, 205, 211, 0.75)', maxWOverride);
         }
+      }
+
+      function renderARFrame(nowTs) {
+        syncCanvasSize();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const cw = els.arCanvas.width / dpr;
+        const ch = els.arCanvas.height / dpr;
+
+        arCtx.save();
+        arCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        arCtx.clearRect(0, 0, cw, ch);
+
+        const rect = getActiveMediaRect();
+
+        if (state.scanning) {
+          const elapsed = (nowTs - state.scanStartTs) / 1000;
+          const scanY = rect.y + ((Math.sin(elapsed * 2.4) + 1) / 2) * rect.h;
+
+          const grad = arCtx.createLinearGradient(0, scanY - 38, 0, scanY + 38);
+          grad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+          grad.addColorStop(0.5, 'rgba(56, 189, 248, 0.34)');
+          grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+          arCtx.fillStyle = grad;
+          arCtx.fillRect(rect.x, scanY - 38, rect.w, 76);
+
+          arCtx.strokeStyle = '#38BDF8';
+          arCtx.lineWidth = 2.2;
+          arCtx.shadowColor = '#38BDF8';
+          arCtx.shadowBlur = 12;
+          arCtx.beginPath();
+          arCtx.moveTo(rect.x + 8, scanY);
+          arCtx.lineTo(rect.x + rect.w - 8, scanY);
+          arCtx.stroke();
+          arCtx.shadowBlur = 0;
+
+          drawBrackets(arCtx, rect.x + rect.w * 0.2, rect.y + rect.h * 0.16, rect.w * 0.6, rect.h * 0.56, 'rgba(255, 255, 255, 0.85)', 20);
+        } else if (state.arEnabled && state.trackedLandmarks && state.result?.detected !== false) {
+          updateOpticalFlow();
+          drawLandmarksOverlay(arCtx, rect, state.trackedLandmarks, nowTs);
+        }
+
+        arCtx.restore();
       }
 
       function startRenderLoop() {
@@ -1860,17 +1958,17 @@
 
       // ---- 5. Analyze via n8n -> Local Antigravity ----
       const SCAN_MESSAGES = [
-        'กำลังสแกนใบหน้าและปากน้อง...',
-        'กำลังจับตำแหน่งหูและแววตา...',
-        'กำลังวิเคราะห์ภาษากายและโทนเสียง...',
-        'กำลังถอดรหัสคำแปลภาษาหมาแมว...',
+        'Scanning pet face & mouth...',
+        'Tracking ear posture & eye focus...',
+        'Analyzing body language & vocal cues...',
+        'Decoding pet speech into EN & TH...',
       ];
 
       function setScanning(on) {
         state.scanning = on;
         els.scanBanner.classList.toggle('active', on);
         els.analyzeBtn.disabled = on;
-        els.analyzeBtnText.textContent = on ? 'กำลังวิเคราะห์...' : 'แปลภาษาน้องอีกครั้ง';
+        els.analyzeBtnText.textContent = on ? 'Analyzing...' : 'Translate Again';
         if (on) {
           state.scanStartTs = performance.now();
           let i = 0;
@@ -1899,7 +1997,6 @@
             dataUrl = compressImageElement(els.previewImg, 1280, 0.86);
             mimeType = 'image/jpeg';
           } else {
-            // Video
             if (state.mediaFile.size <= MAX_DIRECT_VIDEO_BYTES) {
               dataUrl = await fileToDataUrl(state.mediaFile);
               mimeType = state.mediaFile.type || 'video/mp4';
@@ -1920,7 +2017,6 @@
             pet_breed: state.profile.breed,
           };
 
-          // Send as text/plain to avoid CORS preflight on iPhone Safari
           const res = await fetch(ANALYZE_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
@@ -1933,7 +2029,7 @@
 
           const data = await res.json();
           if (!data || data.ok === false) {
-            throw new Error(data?.error || 'ไม่สามารถวิเคราะห์ไฟล์ได้');
+            throw new Error(data?.error || 'Could not analyze media');
           }
 
           state.result = data;
@@ -1941,34 +2037,36 @@
           state.trackedLandmarks = cloneLandmarks(data.landmarks);
           state.prevGray = null;
 
-          renderResult(data);
+          renderResult(data, true);
           saveToHistory(data);
 
           if (state.mediaType === 'video') {
             els.previewVideo.currentTime = 0;
             els.previewVideo.play().catch(() => {});
           }
-          showToast('แปลภาษาน้องเรียบร้อย! 🐾');
+          showToast('Translation ready! 🐾');
         } catch (err) {
           console.error(err);
           const msg = String(err?.message || '');
           if (msg.includes('Failed to fetch') || msg.includes('NetworkError') || msg.includes('502') || msg.includes('503')) {
-            showNotice('😴 น้อง AI กำลังงีบอยู่ (เครื่อง Mac หรือ n8n อาจยังไม่เปิด) ลองเช็กเครื่องแล้วกดใหม่อีกครั้งนะครับ', 'error');
+            showNotice('😴 AI is currently napping (Mac or n8n may be offline). Please wake your Mac and try again.', 'error');
             els.aiStatusPill.className = 'status-pill offline';
-            els.aiStatusText.textContent = 'น้อง AI กำลังงีบ';
+            els.aiStatusText.textContent = 'AI Napping';
           } else {
-            showNotice(`วิเคราะห์ไม่สำเร็จ: ${msg}`, 'error');
+            showNotice(`Analysis failed: ${msg}`, 'error');
           }
         } finally {
           setScanning(false);
         }
       }
 
-      // ---- 6. Render Results ----
-      function renderResult(data) {
+      // ---- 6. Render Results (Bilingual EN / TH) ----
+      function renderResult(data, shouldScroll = true) {
+        const loc = getLocalizedBlock(data, state.resultLang);
+        if (!loc) return;
+
         els.resultWrap.classList.add('show');
 
-        // Confidence ring
         const score = Math.max(0, Math.min(100, Number(data.confidence_score) || 75));
         const circ = 207.35;
         const offset = circ * (1 - score / 100);
@@ -1977,28 +2075,26 @@
         els.confPct.textContent = `${score}%`;
 
         const petIco = data.pet_type === 'cat' ? '🐱' : data.pet_type === 'dog' ? '🐶' : '🐾';
-        els.resPetType.textContent = `${petIco} ${data.pet_type_th || 'สัตว์เลี้ยง'}`;
-        els.resBreed.textContent = data.breed_guess || 'ไม่ระบุสายพันธุ์';
-        els.resEmotion.textContent = `${data.emotion_emoji || '🐾'} ${data.emotion || 'กำลังสื่อสาร'}`;
-        els.resConfReason.textContent = data.confidence_reason || '';
+        els.resPetType.textContent = `${petIco} ${loc.pet_type_label || 'Pet'}`;
+        els.resBreed.textContent = loc.breed_guess || 'Mixed / Unknown';
+        els.resEmotion.textContent = `${data.emotion_emoji || '🐾'} ${loc.emotion || ''}`;
+        els.resConfReason.textContent = loc.confidence_reason || '';
 
-        // Fun mode
-        els.resFunVibe.textContent = data.fun_mode?.vibe_tag || 'สายอ้อนตัวจริง ✨';
-        els.resFunQuote.textContent = `“${data.fun_mode?.quote || '...'}”`;
+        els.resFunVibe.textContent = loc.fun_mode?.vibe_tag || 'Pro Charm Mode ✨';
+        els.resFunQuote.textContent = `“${loc.fun_mode?.quote || '...'}”`;
 
-        // Behaviorist mode
-        els.resBehHeadline.textContent = data.behaviorist_mode?.headline || '-';
-        els.resBehDetail.textContent = data.behaviorist_mode?.detail || '-';
-        els.resCareTip.textContent = `💡 คำแนะนำ: ${data.behaviorist_mode?.care_tip || '-'}`;
+        els.resBehHeadline.textContent = loc.behaviorist_mode?.headline || '-';
+        els.resBehDetail.textContent = loc.behaviorist_mode?.detail || '-';
+        const tipPrefix = state.resultLang === 'th' ? '💡 คำแนะนำ: ' : '💡 Tip: ';
+        els.resCareTip.textContent = `${tipPrefix}${loc.behaviorist_mode?.care_tip || '-'}`;
 
-        // Cues grid
         const partIcon = { mouth: '👄', ears: '👂', eyes: '👀', sound_or_body: '🎵' };
         els.cuesGrid.innerHTML = '';
-        (data.cues || []).forEach((c) => {
+        (loc.cues || []).forEach((c) => {
           const div = document.createElement('div');
           div.className = 'cue-item';
           div.innerHTML = `
-            <div class="cue-head">${partIcon[c.part] || '✨'} ${escapeHtml(c.label_th)}</div>
+            <div class="cue-head">${partIcon[c.part] || '✨'} ${escapeHtml(c.label)}</div>
             <div class="cue-status">${escapeHtml(c.status)}</div>
             <div class="cue-meaning">${escapeHtml(c.meaning)}</div>
           `;
@@ -2006,7 +2102,9 @@
         });
 
         setMode(state.activeMode);
-        els.resultWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (shouldScroll) {
+          els.resultWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
       }
 
       function setMode(mode) {
@@ -2030,6 +2128,7 @@
       async function exportResultCard() {
         if (!state.result) return;
         const data = state.result;
+        const loc = getLocalizedBlock(data, state.resultLang);
         const W = 1080;
         const H = 1350;
         const c = document.createElement('canvas');
@@ -2037,7 +2136,6 @@
         c.height = H;
         const ctx = c.getContext('2d');
 
-        // Pastel gradient background
         const bg = ctx.createLinearGradient(0, 0, W, H);
         bg.addColorStop(0, '#FFF5EE');
         bg.addColorStop(0.5, '#FFF9F5');
@@ -2045,28 +2143,25 @@
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, W, H);
 
-        // Header brand
         ctx.fillStyle = '#FF7A59';
         ctx.font = '700 44px "Fredoka", sans-serif';
         ctx.fillText('🐾 Pettalk AI', 64, 92);
 
         ctx.fillStyle = '#7B6F6A';
-        ctx.font = '600 24px "Noto Sans Thai", sans-serif';
-        const modeLabel = state.activeMode === 'fun' ? 'โหมดพากย์เสียงสนุกๆ' : 'โหมดนักพฤติกรรมสัตว์';
+        ctx.font = '600 24px -apple-system, "Noto Sans Thai", sans-serif';
+        const modeLabel = state.activeMode === 'fun' ? 'Fun Dubbing Mode' : 'Behaviorist Mode';
         ctx.fillText(modeLabel, 64, 130);
 
-        // Confidence badge top-right
         ctx.fillStyle = '#E5F8F0';
         ctx.beginPath();
-        ctx.roundRect(W - 290, 50, 226, 78, 39);
+        ctx.roundRect(W - 310, 50, 246, 78, 39);
         ctx.fill();
         ctx.fillStyle = '#137955';
-        ctx.font = '700 32px "Fredoka", "Noto Sans Thai", sans-serif';
+        ctx.font = '700 30px "Fredoka", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(`มั่นใจ ${data.confidence_score}%`, W - 177, 100);
+        ctx.fillText(`${data.confidence_score}% Match`, W - 187, 100);
         ctx.textAlign = 'left';
 
-        // Photo frame (rounded)
         const fx = 64, fy = 166, fw = W - 128, fh = 680;
         ctx.save();
         ctx.beginPath();
@@ -2086,14 +2181,12 @@
           const dy = fy + (fh - dh) / 2;
           ctx.drawImage(mediaEl, dx, dy, dw, dh);
 
-          // Draw AR landmarks onto exported card too!
           if (state.arEnabled && state.trackedLandmarks && data.detected !== false) {
-            drawLandmarksOverlay(ctx, { x: dx, y: dy, w: dw, h: dh }, state.trackedLandmarks, performance.now());
+            drawLandmarksOverlay(ctx, { x: dx, y: dy, w: dw, h: dh }, state.trackedLandmarks, performance.now(), W);
           }
         }
         ctx.restore();
 
-        // Bottom quote card
         const qx = 64, qy = 882, qw = W - 128, qh = 376;
         ctx.fillStyle = '#FFFFFF';
         ctx.shadowColor = 'rgba(45, 38, 36, 0.08)';
@@ -2103,31 +2196,30 @@
         ctx.fill();
         ctx.shadowBlur = 0;
 
-        // Emotion pill
-        const emoText = `${data.emotion_emoji || '🐾'} ${data.emotion || ''}`;
+        const emoText = `${data.emotion_emoji || '🐾'} ${loc.emotion || ''}`;
         ctx.fillStyle = '#FFE9E1';
         ctx.beginPath();
-        ctx.roundRect(qx + 36, qy + 34, 420, 56, 28);
+        ctx.roundRect(qx + 36, qy + 34, 480, 56, 28);
         ctx.fill();
         ctx.fillStyle = '#F05E3D';
-        ctx.font = '700 28px "Noto Sans Thai", sans-serif';
+        ctx.font = '700 26px -apple-system, "Noto Sans Thai", sans-serif';
         ctx.fillText(emoText, qx + 62, qy + 72);
 
-        // Main text wrapped
         const mainText =
           state.activeMode === 'fun'
-            ? `“${data.fun_mode?.quote || ''}”`
-            : `${data.behaviorist_mode?.headline || ''}\n${data.behaviorist_mode?.detail || ''}`;
+            ? `“${loc.fun_mode?.quote || ''}”`
+            : `${loc.behaviorist_mode?.headline || ''}\n${loc.behaviorist_mode?.detail || ''}`;
 
         ctx.fillStyle = '#2D2624';
-        ctx.font = state.activeMode === 'fun' ? '800 40px "Noto Sans Thai", sans-serif' : '700 30px "Noto Sans Thai", sans-serif';
-        wrapCanvasText(ctx, mainText, qx + 36, qy + 150, qw - 72, state.activeMode === 'fun' ? 56 : 44, 4);
+        ctx.font = state.activeMode === 'fun'
+          ? '800 38px -apple-system, "Noto Sans Thai", sans-serif'
+          : '700 28px -apple-system, "Noto Sans Thai", sans-serif';
+        wrapCanvasText(ctx, mainText, qx + 36, qy + 150, qw - 72, state.activeMode === 'fun' ? 54 : 42, 4);
 
-        // Footer watermark
         ctx.fillStyle = '#9E8F89';
-        ctx.font = '600 22px "Noto Sans Thai", sans-serif';
-        const petTag = state.profile.name ? `น้อง${state.profile.name} • ` : '';
-        ctx.fillText(`${petTag}${data.breed_guess || data.pet_type_th} • แปลโดย Pettalk AI`, qx + 36, qy + qh - 30);
+        ctx.font = '600 22px -apple-system, "Noto Sans Thai", sans-serif';
+        const petTag = state.profile.name ? `${state.profile.name} • ` : '';
+        ctx.fillText(`${petTag}${loc.breed_guess || loc.pet_type_label} • Translated by Pettalk AI`, qx + 36, qy + qh - 30);
 
         const blob = await new Promise((res) => c.toBlob(res, 'image/png'));
         if (!blob) return;
@@ -2137,21 +2229,20 @@
           try {
             await navigator.share({
               files: [file],
-              title: 'Pettalk — คำแปลภาษาน้อง',
-              text: data.fun_mode?.quote || data.emotion,
+              title: 'Pettalk AI Translation',
+              text: loc.fun_mode?.quote || loc.emotion,
             });
             return;
           } catch (_) {}
         }
 
-        // Fallback download
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
         a.download = `pettalk-${Date.now()}.png`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1500);
-        showToast('บันทึกการ์ดผลลัพธ์แล้ว! ✨');
+        showToast('Result card saved! ✨');
       }
 
       function wrapCanvasText(ctx, text, x, y, maxW, lineH, maxLines) {
@@ -2201,7 +2292,6 @@
         try {
           localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(state.history));
         } catch (_) {
-          // If quota exceeded, drop thumbs from older entries
           state.history = state.history.slice(0, 15).map((h, i) => (i > 5 ? { ...h, thumb: '' } : h));
           try { localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(state.history)); } catch (__) {}
         }
@@ -2214,8 +2304,8 @@
           els.historyContainer.innerHTML = `
             <div class="card history-empty">
               <div class="big-ico">🐾</div>
-              <div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px;">ยังไม่มีประวัติคำแปล</div>
-              <div style="font-size:12.5px;">ลองอัปโหลดรูปหรือคลิปน้องหมา-แมวในแท็บแรกได้เลยครับ</div>
+              <div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px;">No translations yet</div>
+              <div style="font-size:12.5px;">Upload a photo or video of your pet on the Translate tab to get started.</div>
             </div>`;
           return;
         }
@@ -2224,10 +2314,11 @@
         list.className = 'history-list';
         state.history.forEach((item) => {
           const r = item.result || {};
+          const loc = getLocalizedBlock(r, state.resultLang) || {};
           const dt = new Date(item.ts);
           const timeStr = isNaN(dt.getTime())
             ? ''
-            : dt.toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+            : dt.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 
           const card = document.createElement('div');
           card.className = 'history-card';
@@ -2235,13 +2326,13 @@
             ${item.thumb ? `<img class="history-thumb" src="${item.thumb}" alt="" />` : `<div class="history-thumb" style="display:grid;place-items:center;font-size:28px;">${r.emotion_emoji || '🐾'}</div>`}
             <div class="history-info">
               <div class="history-top">
-                <div class="history-title">${escapeHtml(item.petName ? `น้อง${item.petName} • ` : '')}${escapeHtml(r.emotion || 'คำแปล')}</div>
+                <div class="history-title">${escapeHtml(item.petName ? `${item.petName} • ` : '')}${escapeHtml(loc.emotion || 'Translation')}</div>
                 <span class="history-conf">${r.confidence_score || 0}%</span>
               </div>
-              <div class="history-quote">“${escapeHtml(r.fun_mode?.quote || r.behaviorist_mode?.headline || '')}”</div>
+              <div class="history-quote">“${escapeHtml(loc.fun_mode?.quote || loc.behaviorist_mode?.headline || '')}”</div>
               <div class="history-time">${timeStr}</div>
             </div>
-            <button type="button" class="history-del" title="ลบรายการ">✕</button>
+            <button type="button" class="history-del" title="Delete item">✕</button>
           `;
 
           card.querySelector('.history-del').addEventListener('click', (e) => {
@@ -2249,7 +2340,7 @@
             state.history = state.history.filter((x) => x.id !== item.id);
             localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(state.history));
             renderHistory();
-            showToast('ลบรายการแล้ว');
+            showToast('Deleted from history');
           });
 
           card.addEventListener('click', () => {
@@ -2266,7 +2357,7 @@
             state.result = r;
             state.baseLandmarks = r.landmarks ? cloneLandmarks(r.landmarks) : null;
             state.trackedLandmarks = r.landmarks ? cloneLandmarks(r.landmarks) : null;
-            renderResult(r);
+            renderResult(r, true);
             startRenderLoop();
           });
 
@@ -2317,10 +2408,12 @@
       els.arToggleBtn.addEventListener('click', () => {
         state.arEnabled = !state.arEnabled;
         els.arToggleBtn.classList.toggle('ar-on', state.arEnabled);
-        els.arToggleBtn.textContent = state.arEnabled ? '🎯 AR Tracking: เปิด' : '🎯 AR Tracking: ปิด';
+        els.arToggleBtn.textContent = state.arEnabled ? '🎯 AR Tracking: ON' : '🎯 AR Tracking: OFF';
       });
 
       els.analyzeBtn.addEventListener('click', analyzeCurrentMedia);
+      els.langEnBtn.addEventListener('click', () => setResultLang('en'));
+      els.langThBtn.addEventListener('click', () => setResultLang('th'));
       els.modeFunBtn.addEventListener('click', () => setMode('fun'));
       els.modeBehBtn.addEventListener('click', () => setMode('behaviorist'));
       els.shareCardBtn.addEventListener('click', exportResultCard);
@@ -2334,13 +2427,13 @@
         state.history = [];
         localStorage.removeItem(STORAGE_HISTORY_KEY);
         renderHistory();
-        showToast('ล้างประวัติทั้งหมดแล้ว');
+        showToast('History cleared');
       });
 
       window.addEventListener('resize', syncCanvasSize);
 
       // Init
-      loadProfile();
+      loadPreferences();
       loadHistory();
       checkAiOnline();
     })();
