@@ -27,11 +27,9 @@
       --lavender: #7C3AED;
       --lavender-soft: #F3EEFF;
       --coral: #E85D3F;
-      --coral-soft: #FFF0EC;
       --sky: #0EA5E9;
       --sky-soft: #E0F4FE;
       --sunny: #D97706;
-      --sunny-soft: #FEF4D6;
       --radius: 22px;
       --shadow: 0 12px 32px rgba(19, 34, 25, 0.08);
       --safe-top: env(safe-area-inset-top, 14px);
@@ -56,7 +54,6 @@
 
     .hidden { display: none !important; }
 
-    /* Mobile Frame Centering (full-bleed on iPhone, sleek phone frame on desktop) */
     .phone-frame {
       max-width: 440px;
       margin: 0 auto;
@@ -64,10 +61,11 @@
       position: relative;
       background: var(--bg);
       box-shadow: 0 0 60px rgba(0, 0, 0, 0.08);
+      overflow-x: hidden;
     }
 
     /* =========================================================
-       VIEW 1: HERO LANDING (Reference-Matched Editorial Layout)
+       VIEW 1: HERO LANDING
        ========================================================= */
     .hero-view {
       position: relative;
@@ -85,7 +83,6 @@
       overflow: hidden;
     }
 
-    /* Subtle top gradient so headline stays razor-sharp on any aspect ratio */
     .hero-view::before {
       content: '';
       position: absolute;
@@ -105,9 +102,7 @@
       gap: 12px;
     }
 
-    .hero-copy {
-      padding-top: 6px;
-    }
+    .hero-copy { padding-top: 6px; }
 
     .hero-title {
       margin: 0;
@@ -149,17 +144,11 @@
       justify-content: center;
       cursor: pointer;
       position: relative;
-      transition: transform 0.15s ease, background 0.2s ease;
+      transition: transform 0.15s ease;
     }
 
-    .pet-circle-btn:active {
-      transform: scale(0.93);
-    }
-
-    .pet-circle-emoji {
-      font-size: 21px;
-      line-height: 1;
-    }
+    .pet-circle-btn:active { transform: scale(0.93); }
+    .pet-circle-emoji { font-size: 21px; line-height: 1; }
 
     .pet-circle-caret {
       position: absolute;
@@ -191,10 +180,7 @@
       box-shadow: 0 16px 40px rgba(19, 34, 25, 0.16);
       animation: dropIn 0.16s ease;
     }
-
-    .pet-dropdown-menu.open {
-      display: block;
-    }
+    .pet-dropdown-menu.open { display: block; }
 
     @keyframes dropIn {
       from { opacity: 0; transform: translateY(-6px) scale(0.96); }
@@ -217,37 +203,13 @@
       gap: 8px;
       cursor: pointer;
       text-align: left;
-      transition: background 0.15s;
     }
+    .dd-item:hover, .dd-item.active { background: rgba(19, 34, 25, 0.07); }
+    .dd-item .dd-left { display: flex; align-items: center; gap: 8px; }
+    .dd-check { font-size: 12px; color: var(--mint); font-weight: 800; opacity: 0; }
+    .dd-item.active .dd-check { opacity: 1; }
+    .dd-divider { height: 1px; background: rgba(19, 34, 25, 0.08); margin: 5px 6px; }
 
-    .dd-item:hover,
-    .dd-item.active {
-      background: rgba(19, 34, 25, 0.07);
-    }
-
-    .dd-item .dd-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .dd-check {
-      font-size: 12px;
-      color: var(--mint);
-      font-weight: 800;
-      opacity: 0;
-    }
-    .dd-item.active .dd-check {
-      opacity: 1;
-    }
-
-    .dd-divider {
-      height: 1px;
-      background: rgba(19, 34, 25, 0.08);
-      margin: 5px 6px;
-    }
-
-    /* Bottom Upload Pill (Reference "Go Shopping" style) */
     .hero-bottom {
       position: relative;
       z-index: 5;
@@ -273,336 +235,158 @@
       box-shadow: 0 14px 32px rgba(19, 34, 25, 0.28);
       transition: transform 0.14s ease, background 0.2s ease;
     }
-
-    .hero-upload-btn:active {
-      transform: scale(0.975);
-      background: #1D3326;
-    }
+    .hero-upload-btn:active { transform: scale(0.975); background: #1D3326; }
 
     /* =========================================================
-       VIEW 2: ANALYZER WORKSPACE & RESULTS
+       RUNNING DOG LOADING SCREEN (Left -> Right)
        ========================================================= */
-    .workspace-view,
-    .history-view {
-      min-height: 100dvh;
-      padding: calc(var(--safe-top) + 12px) 16px calc(var(--safe-bottom) + 28px);
-      background: var(--bg);
-    }
-
-    .ws-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .back-pill {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 9px 14px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 2px 8px rgba(19, 34, 25, 0.04);
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--ink-soft);
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #CBD5E1;
-    }
-
-    .status-pill.online {
-      background: var(--mint-soft);
-      border-color: #B9EBD6;
-      color: #0F6E4C;
-    }
-    .status-pill.online .status-dot {
-      background: var(--mint);
-    }
-
-    .status-pill.offline {
-      background: var(--sunny-soft);
-      border-color: #FDE293;
-      color: #9A5B06;
-    }
-    .status-pill.offline .status-dot {
-      background: var(--sunny);
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    /* Optional Name/Breed Collapsible */
-    .profile-toggle {
-      width: 100%;
-      background: none;
-      border: none;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      color: var(--ink);
-      font-family: inherit;
-    }
-
-    .profile-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-align: left;
-    }
-
-    .profile-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: #EEF2F0;
-      display: grid;
-      place-items: center;
-      font-size: 17px;
-    }
-
-    .profile-title {
-      font-size: 13.5px;
-      font-weight: 700;
-    }
-
-    .profile-meta {
-      font-size: 11.5px;
-      color: var(--ink-soft);
-    }
-
-    .chevron {
-      font-size: 11px;
-      color: var(--ink-soft);
-      transition: transform 0.2s ease;
-    }
-    .profile-card.open .chevron {
-      transform: rotate(180deg);
-    }
-
-    .profile-body {
-      display: none;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--line);
-      gap: 8px;
-      grid-template-columns: 1fr 1fr;
-    }
-    .profile-card.open .profile-body {
-      display: grid;
-    }
-
-    .field-input {
-      width: 100%;
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 13px;
-      background: #FAFAFA;
-      color: var(--ink);
-      outline: none;
-    }
-    .field-input:focus {
-      border-color: var(--ink);
-      background: #fff;
-    }
-
-    /* Media Stage */
-    .stage-card {
-      padding: 12px;
-      overflow: hidden;
-    }
-
-    .media-stage {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #131815;
-      width: 100%;
-    }
-
-    .media-stage img,
-    .media-stage video {
-      display: block;
-      width: 100%;
-      max-height: 440px;
-      object-fit: contain;
-      margin: 0 auto;
-      background: #131815;
-    }
-
-    #arCanvas {
-      position: absolute;
+    .loading-screen {
+      position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 4;
-    }
-
-    .stage-overlay-top {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      right: 10px;
+      max-width: 440px;
+      margin: 0 auto;
+      z-index: 60;
+      background: rgba(244, 245, 244, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      z-index: 6;
-      pointer-events: none;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
     }
 
-    .hud-chip {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #fff;
-      background: rgba(19, 34, 25, 0.62);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      cursor: pointer;
-      font-family: inherit;
+    .dog-track {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      height: 74px;
+      overflow: hidden;
+      margin-bottom: 18px;
     }
 
-    .hud-chip.ar-on {
-      background: rgba(14, 165, 233, 0.78);
-      border-color: rgba(186, 230, 253, 0.55);
-    }
-
-    .scan-banner {
-      display: none;
+    .dog-ground {
       position: absolute;
       left: 12px;
       right: 12px;
-      bottom: 12px;
-      z-index: 6;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: rgba(19, 34, 25, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #fff;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .scan-banner.active { display: flex; }
-
-    .scan-spinner {
-      width: 20px;
-      height: 20px;
-      border: 2.5px solid rgba(255, 255, 255, 0.25);
-      border-top-color: #38BDF8;
-      border-radius: 50%;
-      animation: spin 0.85s linear infinite;
-      flex-shrink: 0;
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .scan-text {
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1.3;
-    }
-
-    .scan-sub {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.72);
-    }
-
-    .stage-footer {
-      margin-top: 10px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
-
-    .btn-primary {
-      width: 100%;
-      border: none;
+      bottom: 8px;
+      height: 2px;
       border-radius: 999px;
-      padding: 14px 18px;
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: #fff;
-      background: var(--ink);
-      box-shadow: 0 8px 20px rgba(19, 34, 25, 0.22);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.14s ease, opacity 0.2s ease;
+      background: linear-gradient(90deg, transparent 0%, rgba(19, 34, 25, 0.16) 20%, rgba(19, 34, 25, 0.16) 80%, transparent 100%);
     }
 
-    .btn-primary:active { transform: scale(0.98); }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .dog-runner {
+      position: absolute;
+      bottom: 11px;
+      left: -54px;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      animation: dogRunLR 2.1s linear infinite;
+    }
 
-    .btn-secondary {
-      border: 1.5px solid var(--line);
-      background: #fff;
+    .dog-sprite {
+      font-size: 42px;
+      line-height: 1;
+      display: inline-block;
+      transform: scaleX(-1);
+      animation: dogBounce 0.34s ease-in-out infinite alternate;
+    }
+
+    .dog-dust {
+      font-size: 16px;
+      opacity: 0.55;
+      margin-bottom: 4px;
+      animation: dustFade 0.34s ease-in-out infinite alternate;
+    }
+
+    @keyframes dogRunLR {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(360px); }
+    }
+
+    @keyframes dogBounce {
+      0% { transform: scaleX(-1) translateY(0) rotate(-3deg); }
+      100% { transform: scaleX(-1) translateY(-7px) rotate(4deg); }
+    }
+
+    @keyframes dustFade {
+      0% { opacity: 0.25; transform: scale(0.8); }
+      100% { opacity: 0.7; transform: scale(1.1); }
+    }
+
+    .loading-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .loading-dots span {
+      display: inline-block;
+      animation: dotPulse 1.2s infinite;
+      margin-left: 2px;
+    }
+    .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes dotPulse {
+      0%, 80%, 100% { opacity: 0.2; }
+      40% { opacity: 1; }
+    }
+
+    .loading-sub {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-soft);
+      max-width: 260px;
+      line-height: 1.45;
+    }
+
+    /* =========================================================
+       VIEW 2: RESULT WORKSPACE (Clean Top, Swipe-to-Back)
+       ========================================================= */
+    .workspace-view {
+      min-height: 100dvh;
+      padding: calc(var(--safe-top) + 10px) 14px calc(var(--safe-bottom) + 28px);
+      background: var(--bg);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .workspace-view.dragging {
+      transition: none;
+    }
+
+    /* Swipe-to-back visual indicator pill on left edge */
+    .swipe-back-indicator {
+      position: fixed;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%) translateX(-60px);
+      z-index: 80;
+      background: rgba(19, 34, 25, 0.86);
+      color: #fff;
+      padding: 10px 14px;
       border-radius: 999px;
-      padding: 12px 15px;
-      font-family: inherit;
       font-size: 13px;
       font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease, transform 0.12s ease;
     }
 
     /* Notice / Error */
     .notice-box {
       display: none;
       padding: 12px 14px;
-      border-radius: 14px;
+      border-radius: 16px;
       font-size: 12.5px;
       font-weight: 500;
       line-height: 1.45;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .notice-box.show { display: block; }
     .notice-box.info {
@@ -616,10 +400,150 @@
       border: 1px solid #FECACA;
     }
 
-    /* Result Section */
+    /* Social-Ready Media Stage with Fun Dubbing Overlay */
+    .media-stage-card {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #111613;
+      box-shadow: 0 14px 36px rgba(19, 34, 25, 0.16);
+      margin-bottom: 14px;
+    }
+
+    .media-stage {
+      position: relative;
+      width: 100%;
+      background: #111613;
+    }
+
+    .media-stage img,
+    .media-stage video {
+      display: block;
+      width: 100%;
+      max-height: 70dvh;
+      min-height: 320px;
+      object-fit: cover;
+      margin: 0 auto;
+      background: #111613;
+    }
+
+    #arCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Top Floating Controls on Media */
+    .stage-overlay-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .hud-chip {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(19, 34, 25, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .hud-chip.ar-on {
+      background: rgba(14, 165, 233, 0.78);
+      border-color: rgba(186, 230, 253, 0.65);
+    }
+
+    /* Fun Dubbing Overlay on Bottom of Photo/Video (Social-Ready!) */
+    .media-dub-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 7;
+      padding: 44px 16px 16px;
+      background: linear-gradient(180deg, rgba(17, 22, 19, 0) 0%, rgba(17, 22, 19, 0.68) 42%, rgba(17, 22, 19, 0.90) 100%);
+      pointer-events: none;
+      display: none;
+    }
+
+    .media-dub-overlay.show {
+      display: block;
+    }
+
+    /* Keep clear of native video controls when media is video */
+    .media-stage.is-video .media-dub-overlay {
+      padding-bottom: 52px;
+    }
+
+    .dub-overlay-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .dub-overlay-quote {
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.38;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+      letter-spacing: -0.01em;
+    }
+
+    /* Error Retry Bar */
+    .error-retry-bar {
+      display: none;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .error-retry-bar.show {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* Analysis Card below Media */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
     .result-wrap {
       display: none;
-      animation: fadeUp 0.32s ease;
+      animation: fadeUp 0.3s ease;
     }
     .result-wrap.show { display: block; }
 
@@ -638,7 +562,7 @@
     }
 
     .result-lang-label {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--ink-soft);
     }
@@ -727,10 +651,7 @@
       text-transform: uppercase;
     }
 
-    .emotion-meta {
-      flex: 1;
-      min-width: 0;
-    }
+    .emotion-meta { flex: 1; min-width: 0; }
 
     .pet-chip-row {
       display: flex;
@@ -790,7 +711,6 @@
       font-weight: 700;
       color: var(--ink-soft);
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .mode-btn.active {
@@ -803,7 +723,7 @@
       background: linear-gradient(135deg, #F5F2FF 0%, #FFF3F6 100%);
       border: 1.5px solid #E4DBFF;
       border-radius: 18px;
-      padding: 18px 16px;
+      padding: 16px;
     }
 
     .fun-vibe {
@@ -814,11 +734,11 @@
       color: #6D28D9;
       font-size: 11.5px;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .fun-quote {
-      font-size: 17.5px;
+      font-size: 17px;
       font-weight: 800;
       line-height: 1.5;
       color: #24193B;
@@ -923,27 +843,64 @@
       gap: 6px;
     }
 
-    .btn-share.card-btn {
-      background: var(--ink);
-      color: #fff;
+    .btn-share.card-btn { background: var(--ink); color: #fff; }
+    .btn-share.new-btn { background: #EFF2F0; color: var(--ink); }
+
+    .swipe-hint {
+      text-align: center;
+      font-size: 11.5px;
+      color: #8E9791;
+      padding: 4px 0 6px;
     }
 
-    .btn-share.new-btn {
-      background: #EFF2F0;
+    /* =========================================================
+       VIEW 3: HISTORY
+       ========================================================= */
+    .history-view {
+      min-height: 100dvh;
+      padding: calc(var(--safe-top) + 12px) 16px calc(var(--safe-bottom) + 28px);
+      background: var(--bg);
+    }
+
+    .ws-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .back-pill {
+      border: 1px solid var(--line);
+      background: var(--surface);
       color: var(--ink);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    /* History List */
+    .btn-secondary {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .history-empty {
       text-align: center;
       padding: 46px 20px;
       color: var(--ink-soft);
     }
 
-    .history-list {
-      display: grid;
-      gap: 10px;
-    }
+    .history-list { display: grid; gap: 10px; }
 
     .history-card {
       background: var(--surface);
@@ -966,11 +923,7 @@
       flex-shrink: 0;
     }
 
-    .history-info {
-      flex: 1;
-      min-width: 0;
-    }
-
+    .history-info { flex: 1; min-width: 0; }
     .history-top {
       display: flex;
       align-items: center;
@@ -1042,20 +995,34 @@
       z-index: 100;
       white-space: nowrap;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
   <div class="toast" id="toast"></div>
+  <div class="swipe-back-indicator" id="swipeIndicator">‹ Back</div>
   <input type="file" id="mediaInput" accept="image/*,video/*" class="hidden" />
 
   <div class="phone-frame">
     <!-- ===================================================
-         VIEW 1: HERO LANDING (Ref-style full-bleed Samoyed)
+         RUNNING DOG LOADING OVERLAY
+         =================================================== -->
+    <div class="loading-screen hidden" id="loadingScreen" aria-live="polite">
+      <div class="dog-track">
+        <div class="dog-runner">
+          <span class="dog-dust">💨</span>
+          <span class="dog-sprite" id="loadingRunnerEmoji">🐕</span>
+        </div>
+        <div class="dog-ground"></div>
+      </div>
+      <div class="loading-title">
+        Loading<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span>
+      </div>
+      <div class="loading-sub" id="loadingStatusText">Scanning pet face &amp; mouth...</div>
+    </div>
+
+    <!-- ===================================================
+         VIEW 1: HERO LANDING
          =================================================== -->
     <section class="hero-view" id="heroView">
       <div class="hero-top">
@@ -1064,7 +1031,6 @@
           <p class="hero-tagline">Pet Lip &amp; Body Language Translator</p>
         </div>
 
-        <!-- Top-Right Circular Dog / Cat Dropdown -->
         <div class="pet-dropdown-wrap" id="heroDropdownWrap">
           <button type="button" class="pet-circle-btn" id="heroPetBtn" aria-label="Select pet type" aria-expanded="false">
             <span class="pet-circle-emoji" data-pet-emoji>🐶</span>
@@ -1093,63 +1059,18 @@
     </section>
 
     <!-- ===================================================
-         VIEW 2: ANALYZER & AR TRACKING WORKSPACE
+         VIEW 2: RESULT WORKSPACE (No Topbar — Swipe Right to Back)
          =================================================== -->
     <main class="workspace-view hidden" id="workspaceView">
-      <header class="ws-topbar">
-        <button type="button" class="back-pill" id="backToHeroBtn">← Home</button>
-
-        <div class="status-pill" id="aiStatusPill" title="Local Mac AI Status">
-          <span class="status-dot"></span>
-          <span id="aiStatusText">Checking AI...</span>
-        </div>
-
-        <!-- Same Circular Dog / Cat Dropdown -->
-        <div class="pet-dropdown-wrap" id="wsDropdownWrap">
-          <button type="button" class="pet-circle-btn" id="wsPetBtn" aria-label="Select pet type" aria-expanded="false" style="width:40px;height:40px;">
-            <span class="pet-circle-emoji" data-pet-emoji style="font-size:18px;">🐶</span>
-            <span class="pet-circle-caret" style="width:15px;height:15px;font-size:7px;">▼</span>
-          </button>
-          <div class="pet-dropdown-menu" id="wsPetMenu" role="menu">
-            <button type="button" class="dd-item active" data-select-species="Dog" role="menuitem">
-              <span class="dd-left"><span>🐶</span><span>Dog</span></span>
-              <span class="dd-check">✓</span>
-            </button>
-            <button type="button" class="dd-item" data-select-species="Cat" role="menuitem">
-              <span class="dd-left"><span>🐱</span><span>Cat</span></span>
-              <span class="dd-check">✓</span>
-            </button>
-            <div class="dd-divider"></div>
-            <button type="button" class="dd-item" data-open-history role="menuitem">
-              <span class="dd-left"><span>🕘</span><span>History (<span data-history-count>0</span>)</span></span>
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <!-- Optional Name & Breed -->
-      <section class="card profile-card" id="profileCard">
-        <button type="button" class="profile-toggle" id="profileToggle">
-          <div class="profile-left">
-            <div class="profile-badge" id="profileEmoji">🐶</div>
-            <div>
-              <div class="profile-title" id="profileSummaryTitle">Dog • Add Name / Breed (Optional)</div>
-              <div class="profile-meta" id="profileSummaryMeta">Helps AI personalize the translation</div>
-            </div>
-          </div>
-          <span class="chevron">▼</span>
-        </button>
-        <div class="profile-body">
-          <input type="text" class="field-input" id="petNameInput" placeholder="Name (e.g. Mochi)" maxlength="30" />
-          <input type="text" class="field-input" id="petBreedInput" placeholder="Breed (e.g. Samoyed)" maxlength="35" />
-        </div>
-      </section>
-
-      <!-- Notice / Error Banner -->
       <div class="notice-box" id="noticeBox"></div>
 
-      <!-- Media Viewer & AR Tracking Canvas -->
-      <section class="card stage-card">
+      <div class="error-retry-bar" id="errorRetryBar">
+        <button type="button" class="btn-share card-btn" id="retryAnalyzeBtn">↻ Try Again</button>
+        <button type="button" class="btn-share new-btn" id="errorUploadNewBtn">📸 Upload New</button>
+      </div>
+
+      <!-- Social-Ready Media Stage (Photo / Video + AR Tracking + Fun Dubbing Overlay) -->
+      <section class="media-stage-card">
         <div class="media-stage" id="mediaStage">
           <img id="previewImg" alt="Pet preview" class="hidden" />
           <video id="previewVideo" playsinline webkit-playsinline controls loop class="hidden"></video>
@@ -1157,28 +1078,18 @@
 
           <div class="stage-overlay-top">
             <button type="button" class="hud-chip ar-on" id="arToggleBtn">🎯 AR Tracking: ON</button>
-            <button type="button" class="hud-chip" id="changeMediaBtn">Change</button>
+            <button type="button" class="hud-chip" id="changeMediaBtn">📸 New</button>
           </div>
 
-          <div class="scan-banner" id="scanBanner">
-            <div class="scan-spinner"></div>
-            <div>
-              <div class="scan-text" id="scanStatusText">Scanning pet face &amp; mouth...</div>
-              <div class="scan-sub">Antigravity AI is analyzing body language &amp; sound</div>
-            </div>
+          <!-- Fun Dubbing Caption Overlay on Photo/Video -->
+          <div class="media-dub-overlay" id="mediaDubOverlay">
+            <div class="dub-overlay-pill" id="overlayVibePill">🐾 Fun Dubbing</div>
+            <div class="dub-overlay-quote" id="overlayDubQuote">“...”</div>
           </div>
-        </div>
-
-        <div class="stage-footer" id="stageFooter">
-          <button type="button" class="btn-primary" id="analyzeBtn">
-            <span>🐾</span>
-            <span id="analyzeBtnText">Translate My Pet!</span>
-          </button>
-          <button type="button" class="btn-secondary" id="resetStageBtn" title="Back to Home">✕</button>
         </div>
       </section>
 
-      <!-- AI Result Card -->
+      <!-- Scroll Down: Analysis Language & Full Breakdown -->
       <section class="result-wrap" id="resultWrap">
         <div class="card">
           <div class="result-lang-bar">
@@ -1233,10 +1144,12 @@
           </div>
 
           <div class="share-bar">
-            <button type="button" class="btn-share card-btn" id="shareCardBtn">✨ Save / Share Card</button>
+            <button type="button" class="btn-share card-btn" id="shareCardBtn">✨ Export for Social</button>
             <button type="button" class="btn-share new-btn" id="newUploadBtn">📸 Upload New</button>
           </div>
         </div>
+
+        <div class="swipe-hint">← Swipe right from the left edge to go back</div>
       </section>
     </main>
 
@@ -1247,7 +1160,7 @@
       <header class="ws-topbar">
         <button type="button" class="back-pill" id="historyBackBtn">← Back</button>
         <div style="font-size: 15px; font-weight: 800;">Translation History</div>
-        <button type="button" class="btn-secondary" id="clearHistoryBtn" style="padding: 7px 12px; font-size: 12px;">Clear</button>
+        <button type="button" class="btn-secondary" id="clearHistoryBtn">Clear</button>
       </header>
       <div id="historyContainer"></div>
     </section>
@@ -1259,14 +1172,13 @@
 
       const API_BASE = 'https://n8n.winkawins.win/webhook';
       const ANALYZE_URL = `${API_BASE}/pettalk-analyze`;
-      const PING_URL = `${API_BASE}/pettalk-ping`;
       const MAX_DIRECT_VIDEO_BYTES = 10 * 1024 * 1024;
       const STORAGE_PROFILE_KEY = 'pettalk_profile_v1';
       const STORAGE_HISTORY_KEY = 'pettalk_history_v1';
       const STORAGE_LANG_KEY = 'pettalk_result_lang_v1';
 
       const state = {
-        view: 'hero', // 'hero' | 'workspace' | 'history'
+        view: 'hero',
         prevView: 'hero',
         mediaType: null,
         mediaFile: null,
@@ -1280,7 +1192,6 @@
         profile: { species: 'Dog', name: '', breed: '' },
         history: [],
         rafId: null,
-        scanStartTs: 0,
         scanMsgTimer: null,
         baseLandmarks: null,
         trackedLandmarks: null,
@@ -1296,39 +1207,31 @@
 
       const els = {
         toast: $('toast'),
+        swipeIndicator: $('swipeIndicator'),
         mediaInput: $('mediaInput'),
+        loadingScreen: $('loadingScreen'),
+        loadingRunnerEmoji: $('loadingRunnerEmoji'),
+        loadingStatusText: $('loadingStatusText'),
         heroView: $('heroView'),
         workspaceView: $('workspaceView'),
         historyView: $('historyView'),
         heroUploadBtn: $('heroUploadBtn'),
         heroPetBtn: $('heroPetBtn'),
         heroPetMenu: $('heroPetMenu'),
-        wsPetBtn: $('wsPetBtn'),
-        wsPetMenu: $('wsPetMenu'),
-        backToHeroBtn: $('backToHeroBtn'),
         historyBackBtn: $('historyBackBtn'),
-        aiStatusPill: $('aiStatusPill'),
-        aiStatusText: $('aiStatusText'),
-        profileCard: $('profileCard'),
-        profileToggle: $('profileToggle'),
-        profileEmoji: $('profileEmoji'),
-        profileSummaryTitle: $('profileSummaryTitle'),
-        profileSummaryMeta: $('profileSummaryMeta'),
-        petNameInput: $('petNameInput'),
-        petBreedInput: $('petBreedInput'),
         noticeBox: $('noticeBox'),
+        errorRetryBar: $('errorRetryBar'),
+        retryAnalyzeBtn: $('retryAnalyzeBtn'),
+        errorUploadNewBtn: $('errorUploadNewBtn'),
         mediaStage: $('mediaStage'),
         previewImg: $('previewImg'),
         previewVideo: $('previewVideo'),
         arCanvas: $('arCanvas'),
         arToggleBtn: $('arToggleBtn'),
         changeMediaBtn: $('changeMediaBtn'),
-        scanBanner: $('scanBanner'),
-        scanStatusText: $('scanStatusText'),
-        stageFooter: $('stageFooter'),
-        analyzeBtn: $('analyzeBtn'),
-        analyzeBtnText: $('analyzeBtnText'),
-        resetStageBtn: $('resetStageBtn'),
+        mediaDubOverlay: $('mediaDubOverlay'),
+        overlayVibePill: $('overlayVibePill'),
+        overlayDubQuote: $('overlayDubQuote'),
         resultWrap: $('resultWrap'),
         langEnBtn: $('langEnBtn'),
         langThBtn: $('langThBtn'),
@@ -1373,15 +1276,20 @@
         els.noticeBox.textContent = msg;
       }
 
-      function showView(next) {
-        closeAllDropdowns();
+      function showView(next, pushState = true) {
+        closeDropdown();
         if (next === 'history') {
           state.prevView = state.view === 'history' ? 'hero' : state.view;
         }
+        const prev = state.view;
         state.view = next;
         els.heroView.classList.toggle('hidden', next !== 'hero');
         els.workspaceView.classList.toggle('hidden', next !== 'workspace');
         els.historyView.classList.toggle('hidden', next !== 'history');
+
+        if (pushState && prev === 'hero' && next !== 'hero') {
+          try { history.pushState({ view: next }, ''); } catch (_) {}
+        }
 
         const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) {
@@ -1390,20 +1298,80 @@
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
-      // ---- Dropdown Logic (Dog / Cat) ----
-      function closeAllDropdowns() {
+      // Support native browser/iOS Safari swipe-back via History API
+      window.addEventListener('popstate', () => {
+        if (state.view !== 'hero') {
+          resetToHero(false);
+        }
+      });
+
+      // Custom Touch Swipe-Right-to-Back (works in PWA Standalone & Safari)
+      (() => {
+        let startX = 0;
+        let startY = 0;
+        let tracking = false;
+        let currentDx = 0;
+
+        els.workspaceView.addEventListener('touchstart', (e) => {
+          if (state.scanning || e.touches.length !== 1) return;
+          const t = e.touches[0];
+          startX = t.clientX;
+          startY = t.clientY;
+          currentDx = 0;
+          // Allow swipe starting from anywhere on left half (smooth native feel)
+          tracking = startX <= window.innerWidth * 0.45;
+        }, { passive: true });
+
+        els.workspaceView.addEventListener('touchmove', (e) => {
+          if (!tracking || e.touches.length !== 1) return;
+          const t = e.touches[0];
+          const dx = t.clientX - startX;
+          const dy = t.clientY - startY;
+
+          if (Math.abs(dy) > Math.abs(dx) * 0.85 && currentDx < 15) {
+            tracking = false;
+            return;
+          }
+          if (dx > 12) {
+            currentDx = Math.min(dx, 220);
+            els.workspaceView.classList.add('dragging');
+            els.workspaceView.style.transform = `translateX(${currentDx * 0.45}px)`;
+            const progress = Math.min(1, currentDx / 110);
+            els.swipeIndicator.style.opacity = String(progress);
+            els.swipeIndicator.style.transform = `translateY(-50%) translateX(${-40 + progress * 44}px)`;
+          }
+        }, { passive: true });
+
+        const finishSwipe = () => {
+          if (!tracking) return;
+          tracking = false;
+          els.workspaceView.classList.remove('dragging');
+          els.workspaceView.style.transform = '';
+          els.swipeIndicator.style.opacity = '0';
+          els.swipeIndicator.style.transform = 'translateY(-50%) translateX(-60px)';
+          if (currentDx >= 95) {
+            resetToHero(true);
+          }
+          currentDx = 0;
+        };
+
+        els.workspaceView.addEventListener('touchend', finishSwipe, { passive: true });
+        els.workspaceView.addEventListener('touchcancel', finishSwipe, { passive: true });
+      })();
+
+      // ---- Dropdown Logic ----
+      function closeDropdown() {
         els.heroPetMenu.classList.remove('open');
-        els.wsPetMenu.classList.remove('open');
         els.heroPetBtn.setAttribute('aria-expanded', 'false');
-        els.wsPetBtn.setAttribute('aria-expanded', 'false');
       }
 
-      function toggleDropdown(btn, menu) {
-        const isOpen = menu.classList.contains('open');
-        closeAllDropdowns();
-        if (!isOpen) {
-          menu.classList.add('open');
-          btn.setAttribute('aria-expanded', 'true');
+      function toggleDropdown() {
+        const isOpen = els.heroPetMenu.classList.contains('open');
+        if (isOpen) {
+          closeDropdown();
+        } else {
+          els.heroPetMenu.classList.add('open');
+          els.heroPetBtn.setAttribute('aria-expanded', 'true');
         }
       }
 
@@ -1433,25 +1401,7 @@
         };
       }
 
-      // ---- 1. AI Online Check ----
-      async function checkAiOnline() {
-        try {
-          const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 5000);
-          const res = await fetch(PING_URL, { method: 'GET', signal: ctrl.signal, cache: 'no-store' });
-          clearTimeout(t);
-          if (res.ok) {
-            els.aiStatusPill.className = 'status-pill online';
-            els.aiStatusText.textContent = 'AI Ready';
-            return true;
-          }
-        } catch (_) {}
-        els.aiStatusPill.className = 'status-pill offline';
-        els.aiStatusText.textContent = 'AI Napping';
-        return false;
-      }
-
-      // ---- 2. Preferences & Profile ----
+      // ---- Preferences ----
       function loadPreferences() {
         try {
           const savedLang = localStorage.getItem(STORAGE_LANG_KEY);
@@ -1472,49 +1422,24 @@
             };
           }
         } catch (_) {}
-        els.petNameInput.value = state.profile.name;
-        els.petBreedInput.value = state.profile.breed;
-        updateProfileUI();
-      }
-
-      function saveProfile() {
-        state.profile.name = els.petNameInput.value.trim();
-        state.profile.breed = els.petBreedInput.value.trim();
-        try {
-          localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(state.profile));
-        } catch (_) {}
         updateProfileUI();
       }
 
       function setSpecies(species) {
         state.profile.species = species === 'Cat' ? 'Cat' : 'Dog';
-        saveProfile();
-        closeAllDropdowns();
+        try { localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(state.profile)); } catch (_) {}
+        updateProfileUI();
+        closeDropdown();
         showToast(state.profile.species === 'Cat' ? 'Selected: 🐱 Cat' : 'Selected: 🐶 Dog');
       }
 
       function updateProfileUI() {
-        const { species, name, breed } = state.profile;
+        const { species } = state.profile;
         const emoji = species === 'Cat' ? '🐱' : '🐶';
-
-        document.querySelectorAll('[data-pet-emoji]').forEach((el) => {
-          el.textContent = emoji;
-        });
+        document.querySelectorAll('[data-pet-emoji]').forEach((el) => { el.textContent = emoji; });
         document.querySelectorAll('[data-select-species]').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.selectSpecies === species);
         });
-
-        els.profileEmoji.textContent = emoji;
-        if (name || breed) {
-          const parts = [species];
-          if (name) parts.push(name);
-          if (breed) parts.push(breed);
-          els.profileSummaryTitle.textContent = parts.join(' • ');
-          els.profileSummaryMeta.textContent = 'Tap to edit pet details';
-        } else {
-          els.profileSummaryTitle.textContent = `${species} • Add Name / Breed (Optional)`;
-          els.profileSummaryMeta.textContent = 'Helps AI personalize the translation';
-        }
       }
 
       function updateLangButtons() {
@@ -1526,11 +1451,11 @@
         state.resultLang = lang === 'th' ? 'th' : 'en';
         try { localStorage.setItem(STORAGE_LANG_KEY, state.resultLang); } catch (_) {}
         updateLangButtons();
-        if (state.result) renderResult(state.result, false);
+        if (state.result) renderResult(state.result);
         renderHistory();
       }
 
-      // ---- 3. Media Processing ----
+      // ---- Media Processing & Auto-Analyze ----
       function fileToDataUrl(file) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
@@ -1547,10 +1472,8 @@
         const cw = Math.max(1, Math.round(w * scale));
         const ch = Math.max(1, Math.round(h * scale));
         const c = document.createElement('canvas');
-        c.width = cw;
-        c.height = ch;
-        const ctx = c.getContext('2d');
-        ctx.drawImage(imgEl, 0, 0, cw, ch);
+        c.width = cw; c.height = ch;
+        c.getContext('2d').drawImage(imgEl, 0, 0, cw, ch);
         return c.toDataURL('image/jpeg', quality);
       }
 
@@ -1574,13 +1497,11 @@
 
           let idx = 0;
           const prevTime = videoEl.currentTime;
-          const wasPaused = videoEl.paused;
           videoEl.pause();
 
           const captureStep = () => {
             if (idx >= times.length) {
               videoEl.currentTime = prevTime;
-              if (!wasPaused) videoEl.play().catch(() => {});
               resolve(grid.toDataURL('image/jpeg', 0.84));
               return;
             }
@@ -1608,8 +1529,12 @@
       async function handleFileSelect(file) {
         if (!file) return;
         showNotice('');
+        els.errorRetryBar.classList.remove('show');
         clearResultView();
-        showView('workspace');
+        showView('workspace', true);
+
+        // Immediately show Running Dog Loading Screen!
+        setLoading(true);
 
         if (state.mediaUrl) {
           URL.revokeObjectURL(state.mediaUrl);
@@ -1624,40 +1549,43 @@
         state.trackedLandmarks = null;
         state.prevGray = null;
 
-        els.stageFooter.classList.remove('hidden');
-        els.analyzeBtnText.textContent = 'Translate My Pet!';
+        els.mediaStage.classList.toggle('is-video', isVideo);
 
-        if (isVideo) {
-          els.previewImg.classList.add('hidden');
-          els.previewVideo.classList.remove('hidden');
-          els.previewVideo.src = state.mediaUrl;
-          els.previewVideo.load();
-          els.previewVideo.onloadeddata = () => {
-            syncCanvasSize();
-            try { state.thumbDataUrl = compressImageElement(els.previewVideo, 240, 0.72); } catch (_) {}
-          };
-          if (file.size > MAX_DIRECT_VIDEO_BYTES) {
-            showNotice(
-              `Large video (${(file.size / 1024 / 1024).toFixed(1)} MB) — Pettalk will automatically extract a 4-frame motion sequence for fast mobile upload.`,
-              'info'
-            );
+        const waitMediaReady = new Promise((resolve) => {
+          if (isVideo) {
+            els.previewImg.classList.add('hidden');
+            els.previewVideo.classList.remove('hidden');
+            els.previewVideo.src = state.mediaUrl;
+            els.previewVideo.onloadeddata = () => {
+              syncCanvasSize();
+              try { state.thumbDataUrl = compressImageElement(els.previewVideo, 240, 0.72); } catch (_) {}
+              resolve();
+            };
+            els.previewVideo.onerror = () => resolve();
+            els.previewVideo.load();
+          } else {
+            els.previewVideo.classList.add('hidden');
+            els.previewVideo.pause();
+            els.previewImg.classList.remove('hidden');
+            els.previewImg.onload = () => {
+              syncCanvasSize();
+              try { state.thumbDataUrl = compressImageElement(els.previewImg, 240, 0.72); } catch (_) {}
+              resolve();
+            };
+            els.previewImg.onerror = () => resolve();
+            els.previewImg.src = state.mediaUrl;
           }
-        } else {
-          els.previewVideo.classList.add('hidden');
-          els.previewVideo.pause();
-          els.previewImg.classList.remove('hidden');
-          els.previewImg.src = state.mediaUrl;
-          els.previewImg.onload = () => {
-            syncCanvasSize();
-            try { state.thumbDataUrl = compressImageElement(els.previewImg, 240, 0.72); } catch (_) {}
-          };
-        }
+        });
 
+        await waitMediaReady;
         startRenderLoop();
+        // Auto-analyze immediately!
+        await analyzeCurrentMedia();
       }
 
-      function resetToHero() {
+      function resetToHero(updateHistory = false) {
         stopRenderLoop();
+        setLoading(false);
         if (state.mediaUrl) {
           URL.revokeObjectURL(state.mediaUrl);
           state.mediaUrl = null;
@@ -1672,16 +1600,46 @@
         els.previewVideo.removeAttribute('src');
         els.previewImg.removeAttribute('src');
         showNotice('');
+        els.errorRetryBar.classList.remove('show');
         clearResultView();
-        showView('hero');
+        showView('hero', false);
+        if (updateHistory && history.state?.view) {
+          try { history.back(); } catch (_) {}
+        }
       }
 
       function clearResultView() {
         state.result = null;
         els.resultWrap.classList.remove('show');
+        els.mediaDubOverlay.classList.remove('show');
       }
 
-      // ---- 4. AR Motion Tracking & Optical Flow ----
+      // ---- Running Dog Loading Overlay ----
+      const LOADING_MESSAGES = [
+        'Scanning pet face & mouth...',
+        'Tracking ear posture & eye focus...',
+        'Analyzing body language & vocal cues...',
+        'Decoding pet speech into EN & TH...',
+      ];
+
+      function setLoading(on) {
+        state.scanning = on;
+        els.loadingScreen.classList.toggle('hidden', !on);
+        if (on) {
+          els.loadingRunnerEmoji.textContent = '🐕';
+          let i = 0;
+          els.loadingStatusText.textContent = LOADING_MESSAGES[0];
+          clearInterval(state.scanMsgTimer);
+          state.scanMsgTimer = setInterval(() => {
+            i = (i + 1) % LOADING_MESSAGES.length;
+            els.loadingStatusText.textContent = LOADING_MESSAGES[i];
+          }, 2400);
+        } else {
+          clearInterval(state.scanMsgTimer);
+        }
+      }
+
+      // ---- AR Motion Tracking & Optical Flow ----
       function getActiveMediaRect() {
         const el = state.mediaType === 'video' ? els.previewVideo : els.previewImg;
         const stageRect = els.mediaStage.getBoundingClientRect();
@@ -1691,7 +1649,8 @@
         if (!natW || !natH || !elRect.width || !elRect.height) {
           return { x: 0, y: 0, w: stageRect.width, h: stageRect.height };
         }
-        const scale = Math.min(elRect.width / natW, elRect.height / natH);
+        // Account for object-fit: cover
+        const scale = Math.max(elRect.width / natW, elRect.height / natH);
         const drawW = natW * scale;
         const drawH = natH * scale;
         const offsetX = (elRect.left - stageRect.left) + (elRect.width - drawW) / 2;
@@ -1753,25 +1712,17 @@
           return;
         }
 
-        const fw = state.flowW;
-        const fh = state.flowH;
-        const patchR = 4;
-        const searchR = 5;
+        const fw = state.flowW, fh = state.flowH, patchR = 4, searchR = 5;
         const keys = ['left_ear', 'right_ear', 'left_eye', 'right_eye', 'nose', 'mouth'];
-        let sumDx = 0;
-        let sumDy = 0;
-        let count = 0;
+        let sumDx = 0, sumDy = 0, count = 0;
 
         for (const k of keys) {
           const pt = state.trackedLandmarks[k];
           const basePt = state.baseLandmarks[k];
           if (!pt || !basePt) continue;
-
           const px = Math.round(pt.x * fw);
           const py = Math.round(pt.y * fh);
-          if (px < patchR + searchR || px >= fw - patchR - searchR || py < patchR + searchR || py >= fh - patchR - searchR) {
-            continue;
-          }
+          if (px < patchR + searchR || px >= fw - patchR - searchR || py < patchR + searchR || py >= fh - patchR - searchR) continue;
 
           let bestDx = 0, bestDy = 0, bestSad = Infinity, zeroSad = 0;
           for (let dy = -searchR; dy <= searchR; dy++) {
@@ -1793,10 +1744,8 @@
           const moveDy = bestSad < zeroSad * 0.9 ? (bestDy / fh) * 0.65 : 0;
           const springX = (basePt.x - pt.x) * 0.04;
           const springY = (basePt.y - pt.y) * 0.04;
-
           pt.x = Math.max(0.05, Math.min(0.95, pt.x + moveDx + springX));
           pt.y = Math.max(0.05, Math.min(0.95, pt.y + moveDy + springY));
-
           sumDx += moveDx + springX;
           sumDy += moveDy + springY;
           count++;
@@ -1815,8 +1764,7 @@
       function drawRoundedPill(ctx, x, y, text, bgColor, borderColor, maxWOverride) {
         ctx.save();
         ctx.font = '700 11px "Plus Jakarta Sans", "Noto Sans Thai", sans-serif';
-        const padX = 8;
-        const h = 22;
+        const padX = 8, h = 22;
         const tw = ctx.measureText(text).width;
         const w = tw + padX * 2;
         let rx = x - w / 2;
@@ -1824,7 +1772,7 @@
 
         const maxW = maxWOverride || (ctx.canvas.width / (Math.min(window.devicePixelRatio || 1, 2)));
         rx = Math.max(8, Math.min(maxW - w - 8, rx));
-        ry = Math.max(44, ry);
+        ry = Math.max(50, ry);
 
         ctx.fillStyle = bgColor;
         ctx.strokeStyle = borderColor;
@@ -1841,7 +1789,7 @@
         ctx.restore();
       }
 
-      function drawBrackets(ctx, x, y, w, h, color, len = 18) {
+      function drawBrackets(ctx, x, y, w, h, color, len = 16) {
         ctx.save();
         ctx.strokeStyle = color;
         ctx.lineWidth = 2.4;
@@ -1929,7 +1877,7 @@
       }
 
       function renderARFrame(nowTs) {
-        if (state.view !== 'workspace') return;
+        if (state.view !== 'workspace' || state.scanning) return;
         syncCanvasSize();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const cw = els.arCanvas.width / dpr;
@@ -1939,32 +1887,9 @@
         arCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         arCtx.clearRect(0, 0, cw, ch);
 
-        const rect = getActiveMediaRect();
-
-        if (state.scanning) {
-          const elapsed = (nowTs - state.scanStartTs) / 1000;
-          const scanY = rect.y + ((Math.sin(elapsed * 2.4) + 1) / 2) * rect.h;
-
-          const grad = arCtx.createLinearGradient(0, scanY - 38, 0, scanY + 38);
-          grad.addColorStop(0, 'rgba(56, 189, 248, 0)');
-          grad.addColorStop(0.5, 'rgba(56, 189, 248, 0.34)');
-          grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
-          arCtx.fillStyle = grad;
-          arCtx.fillRect(rect.x, scanY - 38, rect.w, 76);
-
-          arCtx.strokeStyle = '#38BDF8';
-          arCtx.lineWidth = 2.2;
-          arCtx.shadowColor = '#38BDF8';
-          arCtx.shadowBlur = 12;
-          arCtx.beginPath();
-          arCtx.moveTo(rect.x + 8, scanY);
-          arCtx.lineTo(rect.x + rect.w - 8, scanY);
-          arCtx.stroke();
-          arCtx.shadowBlur = 0;
-
-          drawBrackets(arCtx, rect.x + rect.w * 0.2, rect.y + rect.h * 0.16, rect.w * 0.6, rect.h * 0.56, 'rgba(255, 255, 255, 0.85)', 20);
-        } else if (state.arEnabled && state.trackedLandmarks && state.result?.detected !== false) {
+        if (state.arEnabled && state.trackedLandmarks && state.result?.detected !== false) {
           updateOpticalFlow();
+          const rect = getActiveMediaRect();
           drawLandmarksOverlay(arCtx, rect, state.trackedLandmarks, nowTs);
         }
 
@@ -1987,37 +1912,12 @@
         }
       }
 
-      // ---- 5. Analyze via n8n -> Local Antigravity ----
-      const SCAN_MESSAGES = [
-        'Scanning pet face & mouth...',
-        'Tracking ear posture & eye focus...',
-        'Analyzing body language & vocal cues...',
-        'Decoding pet speech into EN & TH...',
-      ];
-
-      function setScanning(on) {
-        state.scanning = on;
-        els.scanBanner.classList.toggle('active', on);
-        els.analyzeBtn.disabled = on;
-        els.analyzeBtnText.textContent = on ? 'Analyzing...' : 'Translate Again';
-        if (on) {
-          state.scanStartTs = performance.now();
-          let i = 0;
-          els.scanStatusText.textContent = SCAN_MESSAGES[0];
-          clearInterval(state.scanMsgTimer);
-          state.scanMsgTimer = setInterval(() => {
-            i = (i + 1) % SCAN_MESSAGES.length;
-            els.scanStatusText.textContent = SCAN_MESSAGES[i];
-          }, 2600);
-        } else {
-          clearInterval(state.scanMsgTimer);
-        }
-      }
-
+      // ---- Analyze via n8n -> Local Antigravity ----
       async function analyzeCurrentMedia() {
         if (!state.mediaFile) return;
         showNotice('');
-        setScanning(true);
+        els.errorRetryBar.classList.remove('show');
+        setLoading(true);
 
         try {
           let dataUrl = '';
@@ -2064,34 +1964,38 @@
           state.trackedLandmarks = cloneLandmarks(data.landmarks);
           state.prevGray = null;
 
-          renderResult(data, true);
+          renderResult(data);
           saveToHistory(data);
 
           if (state.mediaType === 'video') {
             els.previewVideo.currentTime = 0;
             els.previewVideo.play().catch(() => {});
           }
-          showToast('Translation ready! 🐾');
         } catch (err) {
           console.error(err);
           const msg = String(err?.message || '');
           if (msg.includes('Failed to fetch') || msg.includes('NetworkError') || msg.includes('502') || msg.includes('503')) {
             showNotice('😴 AI is currently napping (Mac or n8n may be offline). Please wake your Mac and try again.', 'error');
-            els.aiStatusPill.className = 'status-pill offline';
-            els.aiStatusText.textContent = 'AI Napping';
           } else {
             showNotice(`Analysis failed: ${msg}`, 'error');
           }
+          els.errorRetryBar.classList.add('show');
         } finally {
-          setScanning(false);
+          setLoading(false);
         }
       }
 
-      // ---- 6. Render Bilingual Results ----
-      function renderResult(data, shouldScroll = true) {
+      // ---- Render Results + Overlay Fun Dubbing on Photo/Video ----
+      function renderResult(data) {
         const loc = getLocalizedBlock(data, state.resultLang);
         if (!loc) return;
 
+        // 1. Overlay Fun Dubbing directly on top of uploaded photo/video
+        els.overlayVibePill.textContent = `${data.emotion_emoji || '🐾'} ${loc.fun_mode?.vibe_tag || 'Fun Dubbing'}`;
+        els.overlayDubQuote.textContent = `“${loc.fun_mode?.quote || '...'}”`;
+        els.mediaDubOverlay.classList.add('show');
+
+        // 2. Analysis Language & Full Card below
         els.resultWrap.classList.add('show');
 
         const score = Math.max(0, Math.min(100, Number(data.confidence_score) || 75));
@@ -2128,9 +2032,6 @@
         });
 
         setMode(state.activeMode);
-        if (shouldScroll) {
-          els.resultWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
       }
 
       function setMode(mode) {
@@ -2150,7 +2051,7 @@
           .replace(/"/g, '&quot;');
       }
 
-      // ---- 7. Share / Export Result Card PNG ----
+      // ---- Export Social-Ready Full-Bleed Card PNG (Photo + AR + Fun Dubbing Overlay) ----
       async function exportResultCard() {
         if (!state.result) return;
         const data = state.result;
@@ -2160,83 +2061,70 @@
         c.width = W; c.height = H;
         const ctx = c.getContext('2d');
 
-        ctx.fillStyle = '#F4F5F4';
+        ctx.fillStyle = '#111613';
         ctx.fillRect(0, 0, W, H);
 
-        ctx.fillStyle = '#132219';
-        ctx.font = '800 46px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('Pettalk', 64, 92);
-
-        ctx.fillStyle = '#5A645E';
-        ctx.font = '400 22px "Plus Jakarta Sans", "Noto Sans Thai", sans-serif';
-        const modeLabel = state.activeMode === 'fun' ? 'Pet Lip & Body Language Translator • Fun Dubbing' : 'Pet Lip & Body Language Translator • Behaviorist';
-        ctx.fillText(modeLabel, 64, 128);
-
-        ctx.fillStyle = '#132219';
-        ctx.beginPath();
-        ctx.roundRect(W - 300, 50, 236, 74, 37);
-        ctx.fill();
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(`${data.confidence_score}% Match`, W - 182, 97);
-        ctx.textAlign = 'left';
-
-        const fx = 64, fy = 164, fw = W - 128, fh = 680;
-        ctx.save();
-        ctx.beginPath();
-        ctx.roundRect(fx, fy, fw, fh, 34);
-        ctx.clip();
-        ctx.fillStyle = '#131815';
-        ctx.fillRect(fx, fy, fw, fh);
-
+        // Full-bleed pet photo / video frame
         const mediaEl = state.mediaType === 'video' ? els.previewVideo : els.previewImg;
         const nw = state.mediaType === 'video' ? mediaEl.videoWidth : mediaEl.naturalWidth;
         const nh = state.mediaType === 'video' ? mediaEl.videoHeight : mediaEl.naturalHeight;
         if (nw && nh) {
-          const scale = Math.max(fw / nw, fh / nh);
+          const scale = Math.max(W / nw, H / nh);
           const dw = nw * scale, dh = nh * scale;
-          const dx = fx + (fw - dw) / 2, dy = fy + (fh - dh) / 2;
+          const dx = (W - dw) / 2, dy = (H - dh) / 2;
           ctx.drawImage(mediaEl, dx, dy, dw, dh);
           if (state.arEnabled && state.trackedLandmarks && data.detected !== false) {
             drawLandmarksOverlay(ctx, { x: dx, y: dy, w: dw, h: dh }, state.trackedLandmarks, performance.now(), W);
           }
         }
-        ctx.restore();
 
-        const qx = 64, qy = 878, qw = W - 128, qh = 382;
+        // Top subtle watermark + confidence pill
+        const topGrad = ctx.createLinearGradient(0, 0, 0, 200);
+        topGrad.addColorStop(0, 'rgba(17, 22, 19, 0.52)');
+        topGrad.addColorStop(1, 'rgba(17, 22, 19, 0)');
+        ctx.fillStyle = topGrad;
+        ctx.fillRect(0, 0, W, 200);
+
         ctx.fillStyle = '#FFFFFF';
-        ctx.shadowColor = 'rgba(19, 34, 25, 0.08)';
-        ctx.shadowBlur = 24;
+        ctx.font = '800 40px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Pettalk', 56, 86);
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
         ctx.beginPath();
-        ctx.roundRect(qx, qy, qw, qh, 32);
+        ctx.roundRect(W - 266, 44, 210, 62, 31);
         ctx.fill();
-        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 26px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${data.confidence_score}% Match`, W - 161, 84);
+        ctx.textAlign = 'left';
 
-        const emoText = `${data.emotion_emoji || '🐾'} ${loc.emotion || ''}`;
-        ctx.fillStyle = '#EEF2F0';
+        // Bottom dark gradient + Fun Dubbing quote overlay
+        const botGrad = ctx.createLinearGradient(0, H - 520, 0, H);
+        botGrad.addColorStop(0, 'rgba(17, 22, 19, 0)');
+        botGrad.addColorStop(0.45, 'rgba(17, 22, 19, 0.72)');
+        botGrad.addColorStop(1, 'rgba(17, 22, 19, 0.94)');
+        ctx.fillStyle = botGrad;
+        ctx.fillRect(0, H - 520, W, 520);
+
+        const vibeText = `${data.emotion_emoji || '🐾'} ${loc.fun_mode?.vibe_tag || loc.emotion || ''}`;
+        ctx.font = '700 28px "Plus Jakarta Sans", "Noto Sans Thai", sans-serif';
+        const pillW = Math.min(W - 112, ctx.measureText(vibeText).width + 54);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
         ctx.beginPath();
-        ctx.roundRect(qx + 36, qy + 34, 480, 56, 28);
+        ctx.roundRect(56, H - 372, pillW, 56, 28);
         ctx.fill();
-        ctx.fillStyle = '#132219';
-        ctx.font = '700 26px "Plus Jakarta Sans", "Noto Sans Thai", sans-serif';
-        ctx.fillText(emoText, qx + 62, qy + 72);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(vibeText, 83, H - 334);
 
-        const mainText =
-          state.activeMode === 'fun'
-            ? `“${loc.fun_mode?.quote || ''}”`
-            : `${loc.behaviorist_mode?.headline || ''}\n${loc.behaviorist_mode?.detail || ''}`;
+        const quoteText = `“${loc.fun_mode?.quote || ''}”`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 48px "Plus Jakarta Sans", "Noto Sans Thai", sans-serif';
+        wrapCanvasText(ctx, quoteText, 56, H - 252, W - 112, 66, 3);
 
-        ctx.fillStyle = '#132219';
-        ctx.font = state.activeMode === 'fun'
-          ? '800 38px "Plus Jakarta Sans", "Noto Sans Thai", sans-serif'
-          : '700 28px "Plus Jakarta Sans", "Noto Sans Thai", sans-serif';
-        wrapCanvasText(ctx, mainText, qx + 36, qy + 150, qw - 72, state.activeMode === 'fun' ? 54 : 42, 4);
-
-        ctx.fillStyle = '#7A837E';
-        ctx.font = '600 22px "Plus Jakarta Sans", "Noto Sans Thai", sans-serif';
-        const petTag = state.profile.name ? `${state.profile.name} • ` : '';
-        ctx.fillText(`${petTag}${loc.breed_guess || loc.pet_type_label} • Pettalk AI`, qx + 36, qy + qh - 30);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+        ctx.font = '500 22px "Plus Jakarta Sans", "Noto Sans Thai", sans-serif';
+        ctx.fillText('Pet Lip & Body Language Translator', 56, H - 46);
 
         const blob = await new Promise((res) => c.toBlob(res, 'image/png'));
         if (!blob) return;
@@ -2246,7 +2134,7 @@
           try {
             await navigator.share({
               files: [file],
-              title: 'Pettalk AI Translation',
+              title: 'Pettalk AI',
               text: loc.fun_mode?.quote || loc.emotion,
             });
             return;
@@ -2259,7 +2147,7 @@
         a.download = `pettalk-${Date.now()}.png`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1500);
-        showToast('Result card saved! ✨');
+        showToast('Saved for social! ✨');
       }
 
       function wrapCanvasText(ctx, text, x, y, maxW, lineH, maxLines) {
@@ -2285,7 +2173,7 @@
         }
       }
 
-      // ---- 8. History ----
+      // ---- History ----
       function loadHistory() {
         try {
           const arr = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || '[]');
@@ -2364,9 +2252,9 @@
           });
 
           card.addEventListener('click', () => {
-            showView('workspace');
+            showView('workspace', true);
+            els.mediaStage.classList.remove('is-video');
             if (item.thumb) {
-              els.stageFooter.classList.add('hidden');
               els.previewVideo.classList.add('hidden');
               els.previewImg.classList.remove('hidden');
               els.previewImg.src = item.thumb;
@@ -2375,7 +2263,7 @@
             state.result = r;
             state.baseLandmarks = r.landmarks ? cloneLandmarks(r.landmarks) : null;
             state.trackedLandmarks = r.landmarks ? cloneLandmarks(r.landmarks) : null;
-            renderResult(r, true);
+            renderResult(r);
             startRenderLoop();
           });
 
@@ -2386,24 +2274,22 @@
         els.historyContainer.appendChild(list);
       }
 
-      // ---- 9. Events ----
+      // ---- Events ----
       els.heroUploadBtn.addEventListener('click', () => els.mediaInput.click());
       els.changeMediaBtn.addEventListener('click', () => els.mediaInput.click());
       els.newUploadBtn.addEventListener('click', () => els.mediaInput.click());
+      els.errorUploadNewBtn.addEventListener('click', () => els.mediaInput.click());
+      els.retryAnalyzeBtn.addEventListener('click', analyzeCurrentMedia);
 
       els.mediaInput.addEventListener('change', (e) => {
         const file = e.target.files?.[0];
         if (file) handleFileSelect(file);
+        e.target.value = '';
       });
 
       els.heroPetBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        toggleDropdown(els.heroPetBtn, els.heroPetMenu);
-      });
-
-      els.wsPetBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleDropdown(els.wsPetBtn, els.wsPetMenu);
+        toggleDropdown();
       });
 
       document.querySelectorAll('[data-select-species]').forEach((btn) => {
@@ -2416,19 +2302,12 @@
       document.querySelectorAll('[data-open-history]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          showView('history');
+          showView('history', true);
         });
       });
 
-      document.addEventListener('click', () => closeAllDropdowns());
-
-      els.backToHeroBtn.addEventListener('click', resetToHero);
-      els.resetStageBtn.addEventListener('click', resetToHero);
-      els.historyBackBtn.addEventListener('click', () => showView(state.prevView || 'hero'));
-
-      els.profileToggle.addEventListener('click', () => els.profileCard.classList.toggle('open'));
-      els.petNameInput.addEventListener('input', saveProfile);
-      els.petBreedInput.addEventListener('input', saveProfile);
+      document.addEventListener('click', () => closeDropdown());
+      els.historyBackBtn.addEventListener('click', () => showView(state.prevView || 'hero', false));
 
       els.arToggleBtn.addEventListener('click', () => {
         state.arEnabled = !state.arEnabled;
@@ -2436,7 +2315,6 @@
         els.arToggleBtn.textContent = state.arEnabled ? '🎯 AR Tracking: ON' : '🎯 AR Tracking: OFF';
       });
 
-      els.analyzeBtn.addEventListener('click', analyzeCurrentMedia);
       els.langEnBtn.addEventListener('click', () => setResultLang('en'));
       els.langThBtn.addEventListener('click', () => setResultLang('th'));
       els.modeFunBtn.addEventListener('click', () => setMode('fun'));
@@ -2456,7 +2334,6 @@
       // Init
       loadPreferences();
       loadHistory();
-      checkAiOnline();
     })();
   </script>
 </body>
