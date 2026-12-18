@@ -1,0 +1,2349 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Pettalk" />
+  <meta name="theme-color" content="#FFF9F5" />
+  <title>Pettalk — แปลภาษาหมาแมว AI</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFF9F5;
+      --surface: #FFFFFF;
+      --surface-soft: #FFF3EB;
+      --ink: #2D2624;
+      --ink-soft: #7B6F6A;
+      --line: #F2E4DC;
+      --coral: #FF7A59;
+      --coral-deep: #F05E3D;
+      --coral-soft: #FFE9E1;
+      --pink: #FF6B8B;
+      --mint: #22B07D;
+      --mint-soft: #E5F8F0;
+      --lavender: #8B5CF6;
+      --lavender-soft: #F3EDFF;
+      --sky: #0EA5E9;
+      --sky-soft: #E0F4FE;
+      --sunny: #F59E0B;
+      --sunny-soft: #FEF4D6;
+      --radius: 22px;
+      --radius-sm: 14px;
+      --shadow: 0 10px 30px rgba(255, 122, 89, 0.08), 0 2px 8px rgba(45, 38, 36, 0.04);
+      --safe-top: env(safe-area-inset-top, 14px);
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 198, 173, 0.35) 0%, transparent 42%),
+        radial-gradient(circle at 92% 16%, rgba(196, 181, 253, 0.28) 0%, transparent 38%),
+        radial-gradient(circle at 80% 88%, rgba(167, 243, 208, 0.28) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    .app-shell {
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: calc(var(--safe-top) + 12px) 16px calc(var(--safe-bottom) + 92px);
+      position: relative;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FF9A76 0%, #FF7A59 55%, #FF6B8B 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(255, 122, 89, 0.32);
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: #fff;
+    }
+
+    .brand-title {
+      font-family: 'Fredoka', 'Noto Sans Thai', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: all 0.25s ease;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #CBD5E1;
+    }
+
+    .status-pill.online {
+      background: var(--mint-soft);
+      border-color: #BDEBD8;
+      color: #137955;
+    }
+    .status-pill.online .status-dot {
+      background: var(--mint);
+      box-shadow: 0 0 0 3px rgba(34, 176, 125, 0.22);
+    }
+
+    .status-pill.offline {
+      background: var(--sunny-soft);
+      border-color: #FDE293;
+      color: #9A5B06;
+    }
+    .status-pill.offline .status-dot {
+      background: var(--sunny);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    /* Pet Profile Collapsible */
+    .profile-toggle {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .profile-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--sunny-soft);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+    }
+
+    .profile-title {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .profile-meta {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
+
+    .chevron {
+      font-size: 12px;
+      color: var(--ink-soft);
+      transition: transform 0.22s ease;
+    }
+    .profile-card.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .profile-body {
+      display: none;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      gap: 10px;
+    }
+    .profile-card.open .profile-body {
+      display: grid;
+    }
+
+    .species-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .species-btn {
+      border: 1.5px solid var(--line);
+      background: #FFFDFB;
+      border-radius: 12px;
+      padding: 8px 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .species-btn.active {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      color: var(--coral-deep);
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field-input {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      background: #FFFDFB;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field-input:focus {
+      border-color: var(--coral);
+      background: #fff;
+    }
+
+    /* Upload / Media Stage */
+    .stage-card {
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .dropzone {
+      border: 2px dashed #F4C4B4;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #FFF7F2 0%, #FFFDFB 100%);
+      padding: 34px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+      position: relative;
+    }
+
+    .dropzone:active {
+      transform: scale(0.985);
+    }
+
+    .drop-paw {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #FFE4D9 0%, #FFD6E0 100%);
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      box-shadow: 0 8px 20px rgba(255, 122, 89, 0.16);
+    }
+
+    .drop-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .drop-sub {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .upload-actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+    }
+
+    /* Media Viewer + AR Canvas */
+    .media-stage {
+      display: none;
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #1A1615;
+      width: 100%;
+    }
+
+    .media-stage.active {
+      display: block;
+    }
+
+    .media-stage img,
+    .media-stage video {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      margin: 0 auto;
+      background: #1A1615;
+    }
+
+    #arCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .stage-overlay-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .hud-chip {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(20, 18, 18, 0.58);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .hud-chip.ar-on {
+      background: rgba(14, 165, 233, 0.72);
+      border-color: rgba(186, 230, 253, 0.55);
+    }
+
+    .scan-banner {
+      display: none;
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 6;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(20, 18, 18, 0.74);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scan-banner.active {
+      display: flex;
+    }
+
+    .scan-spinner {
+      width: 20px;
+      height: 20px;
+      border: 2.5px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #38BDF8;
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .scan-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .scan-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .stage-footer {
+      display: none;
+      margin-top: 10px;
+      gap: 8px;
+    }
+    .stage-footer.active {
+      display: grid;
+      grid-template-columns: 1fr auto;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #FF8E67 0%, #FF7A59 55%, #FF6B8B 100%);
+      box-shadow: 0 8px 20px rgba(255, 122, 89, 0.34);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      border: 1.5px solid var(--line);
+      background: #FFFDFB;
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 13px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    /* Notice / Error */
+    .notice-box {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .notice-box.show { display: block; }
+    .notice-box.info {
+      background: var(--sky-soft);
+      color: #075985;
+      border: 1px solid #BAE6FD;
+    }
+    .notice-box.error {
+      background: #FFF0F0;
+      color: #B42318;
+      border: 1px solid #FECACA;
+    }
+
+    /* Result Section */
+    .result-wrap {
+      display: none;
+      animation: fadeUp 0.32s ease;
+    }
+    .result-wrap.show {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-result {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .conf-ring-wrap {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+    }
+
+    .conf-ring-wrap svg {
+      width: 78px;
+      height: 78px;
+      transform: rotate(-90deg);
+    }
+
+    .conf-ring-bg {
+      fill: none;
+      stroke: #F3E7E1;
+      stroke-width: 7;
+    }
+
+    .conf-ring-fg {
+      fill: none;
+      stroke: var(--mint);
+      stroke-width: 7;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .conf-ring-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .conf-pct {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .conf-caption {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .emotion-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pet-chip-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .pet-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--coral-soft);
+      color: var(--coral-deep);
+    }
+
+    .pet-chip.breed {
+      background: var(--lavender-soft);
+      color: #6D28D9;
+    }
+
+    .emotion-title {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .conf-reason {
+      font-size: 12px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    /* Mode Segmented Control */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #FBF1EB;
+      padding: 5px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 3px 10px rgba(45, 38, 36, 0.08);
+    }
+
+    /* Quote Bubble (Fun Mode) */
+    .fun-bubble {
+      background: linear-gradient(135deg, #F6F0FF 0%, #FFF0F6 100%);
+      border: 1.5px solid #E5D6FF;
+      border-radius: 20px;
+      padding: 18px 16px;
+      position: relative;
+    }
+
+    .fun-vibe {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      color: #7C3AED;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(139, 92, 246, 0.12);
+    }
+
+    .fun-quote {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.5;
+      color: #2E1F47;
+    }
+
+    /* Behaviorist Panel */
+    .beh-panel {
+      background: linear-gradient(135deg, #F0FBF6 0%, #F7FEFB 100%);
+      border: 1.5px solid #CBEFE0;
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .beh-headline {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0E5A3E;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .beh-detail {
+      font-size: 13.5px;
+      color: #244739;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .care-tip {
+      background: #fff;
+      border: 1px solid #D5F3E6;
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #166044;
+      line-height: 1.5;
+    }
+
+    /* Cues Grid */
+    .section-heading {
+      font-size: 13.5px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cues-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .cue-item {
+      background: #FFFBF8;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 11px;
+    }
+
+    .cue-head {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--coral-deep);
+      margin-bottom: 4px;
+    }
+
+    .cue-status {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+      line-height: 1.35;
+    }
+
+    .cue-meaning {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+
+    /* Share Action Bar */
+    .share-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-share {
+      border: none;
+      border-radius: 15px;
+      padding: 13px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-share.card-btn {
+      background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(139, 92, 246, 0.28);
+    }
+
+    .btn-share.new-btn {
+      background: var(--coral-soft);
+      color: var(--coral-deep);
+    }
+
+    /* History Tab */
+    .tab-view {
+      display: none;
+    }
+    .tab-view.active {
+      display: block;
+    }
+
+    .history-empty {
+      text-align: center;
+      padding: 46px 20px;
+      color: var(--ink-soft);
+    }
+
+    .history-empty .big-ico {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .history-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      box-shadow: 0 4px 14px rgba(45, 38, 36, 0.04);
+      cursor: pointer;
+    }
+
+    .history-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #F5ECE6;
+      flex-shrink: 0;
+    }
+
+    .history-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .history-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .history-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-conf {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: #137955;
+      flex-shrink: 0;
+    }
+
+    .history-quote {
+      font-size: 12px;
+      color: var(--ink-soft);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.4;
+    }
+
+    .history-time {
+      font-size: 10.5px;
+      color: #A29690;
+      margin-top: 4px;
+    }
+
+    .history-del {
+      border: none;
+      background: #FFF1F2;
+      color: #E11D48;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      padding: 10px 18px calc(var(--safe-bottom) + 8px);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      z-index: 40;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      border-radius: 14px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--coral-soft);
+      color: var(--coral-deep);
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: rgba(45, 38, 36, 0.92);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 512 512">
+            <path d="M256 238c-58 0-104 42-104 88 0 38 30 62 66 62 18 0 28-6 38-6s20 6 38 6c36 0 66-24 66-62 0-46-46-88-104-88z"/>
+            <ellipse cx="144" cy="212" rx="30" ry="42" transform="rotate(-18 144 212)"/>
+            <ellipse cx="216" cy="156" rx="30" ry="44" transform="rotate(-7 216 156)"/>
+            <ellipse cx="296" cy="156" rx="30" ry="44" transform="rotate(7 296 156)"/>
+            <ellipse cx="368" cy="212" rx="30" ry="42" transform="rotate(18 368 212)"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Pettalk</div>
+          <div class="brand-sub">อ่านปาก & ภาษากาย หมาแมว AI</div>
+        </div>
+      </div>
+      <div class="status-pill" id="aiStatusPill" title="สถานะ AI บนเครื่อง Mac">
+        <span class="status-dot"></span>
+        <span id="aiStatusText">กำลังเช็ก AI...</span>
+      </div>
+    </header>
+
+    <!-- TAB 1: TRANSLATE -->
+    <main id="tabTranslate" class="tab-view active">
+      <!-- Optional Pet Profile -->
+      <section class="card profile-card" id="profileCard">
+        <button type="button" class="profile-toggle" id="profileToggle">
+          <div class="profile-left">
+            <div class="profile-badge" id="profileEmoji">🐶</div>
+            <div>
+              <div class="profile-title" id="profileSummaryTitle">ข้อมูลน้อง (ไม่บังคับ)</div>
+              <div class="profile-meta" id="profileSummaryMeta">แตะเพื่อใส่ชื่อ & สายพันธุ์ ช่วยให้แปลตรงนิสัยขึ้น</div>
+            </div>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="profile-body">
+          <div class="species-pills" id="speciesPills">
+            <button type="button" class="species-btn active" data-species="auto">✨ อัตโนมัติ</button>
+            <button type="button" class="species-btn" data-species="สุนัข">🐶 น้องหมา</button>
+            <button type="button" class="species-btn" data-species="แมว">🐱 น้องแมว</button>
+          </div>
+          <div class="input-row">
+            <input type="text" class="field-input" id="petNameInput" placeholder="ชื่อน้อง เช่น โมจิ, บราวนี่" maxlength="30" />
+            <input type="text" class="field-input" id="petBreedInput" placeholder="สายพันธุ์ เช่น คอร์กี้, สกอตติช" maxlength="35" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Notice / Error Banner -->
+      <div class="notice-box" id="noticeBox"></div>
+
+      <!-- Media Upload & AR Viewer -->
+      <section class="card stage-card">
+        <input type="file" id="mediaInput" accept="image/*,video/*" class="hidden" />
+
+        <div class="dropzone" id="dropzone">
+          <div class="drop-paw">📸</div>
+          <div class="drop-title">อัปโหลดรูป หรือ คลิปน้องหมา-แมว</div>
+          <div class="drop-sub">เลือกจากคลังรูป iPhone หรือถ่ายสดได้เลย<br/>แนะนำคลิปสั้น 3–15 วินาที เห็นหน้า-ปากชัดๆ</div>
+          <div class="upload-actions">
+            <span class="pill-tag">🖼️ รูปภาพ</span>
+            <span class="pill-tag">🎬 คลิปวิดีโอ + เสียง</span>
+            <span class="pill-tag">🎯 AR Face Tracking</span>
+          </div>
+        </div>
+
+        <div class="media-stage" id="mediaStage">
+          <img id="previewImg" alt="ภาพสัตว์เลี้ยง" class="hidden" />
+          <video id="previewVideo" playsinline webkit-playsinline controls loop muted="false" class="hidden"></video>
+          <canvas id="arCanvas"></canvas>
+
+          <div class="stage-overlay-top">
+            <button type="button" class="hud-chip ar-on" id="arToggleBtn">🎯 AR Tracking: เปิด</button>
+            <button type="button" class="hud-chip" id="changeMediaBtn">เปลี่ยนไฟล์</button>
+          </div>
+
+          <div class="scan-banner" id="scanBanner">
+            <div class="scan-spinner"></div>
+            <div>
+              <div class="scan-text" id="scanStatusText">กำลังสแกนใบหน้าและปากน้อง...</div>
+              <div class="scan-sub">Antigravity AI กำลังวิเคราะห์ภาษากายและเสียง</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-footer" id="stageFooter">
+          <button type="button" class="btn-primary" id="analyzeBtn">
+            <span>🐾</span>
+            <span id="analyzeBtnText">แปลภาษาน้องเลย!</span>
+          </button>
+          <button type="button" class="btn-secondary" id="resetStageBtn" title="ล้างไฟล์">✕</button>
+        </div>
+      </section>
+
+      <!-- AI Result Card -->
+      <section class="result-wrap" id="resultWrap">
+        <div class="card">
+          <div class="hero-result">
+            <div class="conf-ring-wrap">
+              <svg viewBox="0 0 80 80">
+                <circle class="conf-ring-bg" cx="40" cy="40" r="33"></circle>
+                <circle class="conf-ring-fg" id="confRingFg" cx="40" cy="40" r="33" stroke-dasharray="207.35" stroke-dashoffset="207.35"></circle>
+              </svg>
+              <div class="conf-ring-label">
+                <span class="conf-pct" id="confPct">0%</span>
+                <span class="conf-caption">ความมั่นใจ</span>
+              </div>
+            </div>
+
+            <div class="emotion-meta">
+              <div class="pet-chip-row">
+                <span class="pet-chip" id="resPetType">🐶 สุนัข</span>
+                <span class="pet-chip breed" id="resBreed">ไม่ระบุสายพันธุ์</span>
+              </div>
+              <div class="emotion-title" id="resEmotion">🐾 กำลังสื่อสาร</div>
+              <div class="conf-reason" id="resConfReason">-</div>
+            </div>
+          </div>
+
+          <!-- Mode Switch -->
+          <div class="mode-switch">
+            <button type="button" class="mode-btn active" id="modeFunBtn" data-mode="fun">🎭 พากย์เสียงสนุกๆ</button>
+            <button type="button" class="mode-btn" id="modeBehBtn" data-mode="behaviorist">🩺 นักพฤติกรรมสัตว์</button>
+          </div>
+
+          <!-- Fun Mode Panel -->
+          <div class="fun-bubble" id="panelFun">
+            <div class="fun-vibe" id="resFunVibe">สายอ้อนตัวจริง ✨</div>
+            <div class="fun-quote" id="resFunQuote">“...”</div>
+          </div>
+
+          <!-- Behaviorist Mode Panel -->
+          <div class="beh-panel hidden" id="panelBeh">
+            <div class="beh-headline" id="resBehHeadline">-</div>
+            <div class="beh-detail" id="resBehDetail">-</div>
+            <div class="care-tip" id="resCareTip">💡 คำแนะนำ: -</div>
+          </div>
+
+          <!-- Body Language Cues -->
+          <div style="margin-top: 16px;">
+            <h3 class="section-heading">🔎 จุดสังเกตที่ AI ตรวจจับได้</h3>
+            <div class="cues-grid" id="cuesGrid"></div>
+          </div>
+
+          <!-- Share & New Actions -->
+          <div class="share-bar">
+            <button type="button" class="btn-share card-btn" id="shareCardBtn">✨ บันทึก / แชร์การ์ด</button>
+            <button type="button" class="btn-share new-btn" id="newUploadBtn">📸 แปลคลิปใหม่</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: HISTORY -->
+    <section id="tabHistory" class="tab-view">
+      <div class="card" style="padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;">
+        <div>
+          <div style="font-size: 15px; font-weight: 800;">🕘 ประวัติคำแปลย้อนหลัง</div>
+          <div style="font-size: 11.5px; color: var(--ink-soft);">บันทึกไว้ในเครื่อง iPhone ของคุณ (สูงสุด 30 รายการ)</div>
+        </div>
+        <button type="button" class="btn-secondary" id="clearHistoryBtn" style="padding: 7px 11px; font-size: 12px;">ล้างทั้งหมด</button>
+      </div>
+      <div id="historyContainer"></div>
+    </section>
+  </div>
+
+  <!-- Bottom Tab Bar -->
+  <nav class="bottom-nav" aria-label="เมนูหลัก">
+    <button type="button" class="nav-btn active" data-tab="translate">🐾 แปลภาษา</button>
+    <button type="button" class="nav-btn" data-tab="history">🕘 ประวัติ (<span id="historyCount">0</span>)</button>
+  </nav>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const API_BASE = 'https://n8n.winkawins.win/webhook';
+      const ANALYZE_URL = `${API_BASE}/pettalk-analyze`;
+      const PING_URL = `${API_BASE}/pettalk-ping`;
+      const MAX_DIRECT_VIDEO_BYTES = 10 * 1024 * 1024; // 10 MB direct video; larger clips auto-extract 2x2 motion sequence
+      const STORAGE_PROFILE_KEY = 'pettalk_profile_v1';
+      const STORAGE_HISTORY_KEY = 'pettalk_history_v1';
+
+      const state = {
+        mediaType: null, // 'image' | 'video'
+        mediaFile: null,
+        mediaUrl: null,
+        preparedBase64: null,
+        preparedMime: 'image/jpeg',
+        isStoryboard: false,
+        thumbDataUrl: null,
+        scanning: false,
+        arEnabled: true,
+        activeMode: 'fun', // 'fun' | 'behaviorist'
+        result: null,
+        profile: { species: 'auto', name: '', breed: '' },
+        history: [],
+        // AR & Optical Flow tracker state
+        rafId: null,
+        scanStartTs: 0,
+        scanMsgTimer: null,
+        baseLandmarks: null,
+        trackedLandmarks: null,
+        prevGray: null,
+        flowW: 160,
+        flowH: 120,
+        flowCanvas: document.createElement('canvas'),
+        lastVideoTime: -1,
+      };
+
+      const flowCtx = state.flowCanvas.getContext('2d', { willReadFrequently: true });
+
+      // DOM elements
+      const $ = (id) => document.getElementById(id);
+      const els = {
+        toast: $('toast'),
+        aiStatusPill: $('aiStatusPill'),
+        aiStatusText: $('aiStatusText'),
+        profileCard: $('profileCard'),
+        profileToggle: $('profileToggle'),
+        profileEmoji: $('profileEmoji'),
+        profileSummaryTitle: $('profileSummaryTitle'),
+        profileSummaryMeta: $('profileSummaryMeta'),
+        speciesPills: $('speciesPills'),
+        petNameInput: $('petNameInput'),
+        petBreedInput: $('petBreedInput'),
+        noticeBox: $('noticeBox'),
+        mediaInput: $('mediaInput'),
+        dropzone: $('dropzone'),
+        mediaStage: $('mediaStage'),
+        previewImg: $('previewImg'),
+        previewVideo: $('previewVideo'),
+        arCanvas: $('arCanvas'),
+        arToggleBtn: $('arToggleBtn'),
+        changeMediaBtn: $('changeMediaBtn'),
+        scanBanner: $('scanBanner'),
+        scanStatusText: $('scanStatusText'),
+        stageFooter: $('stageFooter'),
+        analyzeBtn: $('analyzeBtn'),
+        analyzeBtnText: $('analyzeBtnText'),
+        resetStageBtn: $('resetStageBtn'),
+        resultWrap: $('resultWrap'),
+        confRingFg: $('confRingFg'),
+        confPct: $('confPct'),
+        resPetType: $('resPetType'),
+        resBreed: $('resBreed'),
+        resEmotion: $('resEmotion'),
+        resConfReason: $('resConfReason'),
+        modeFunBtn: $('modeFunBtn'),
+        modeBehBtn: $('modeBehBtn'),
+        panelFun: $('panelFun'),
+        panelBeh: $('panelBeh'),
+        resFunVibe: $('resFunVibe'),
+        resFunQuote: $('resFunQuote'),
+        resBehHeadline: $('resBehHeadline'),
+        resBehDetail: $('resBehDetail'),
+        resCareTip: $('resCareTip'),
+        cuesGrid: $('cuesGrid'),
+        shareCardBtn: $('shareCardBtn'),
+        newUploadBtn: $('newUploadBtn'),
+        tabTranslate: $('tabTranslate'),
+        tabHistory: $('tabHistory'),
+        historyContainer: $('historyContainer'),
+        historyCount: $('historyCount'),
+        clearHistoryBtn: $('clearHistoryBtn'),
+      };
+
+      const arCtx = els.arCanvas.getContext('2d');
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => els.toast.classList.remove('show'), 2600);
+      }
+
+      function showNotice(msg, type = 'info') {
+        if (!msg) {
+          els.noticeBox.className = 'notice-box';
+          els.noticeBox.textContent = '';
+          return;
+        }
+        els.noticeBox.className = `notice-box show ${type}`;
+        els.noticeBox.textContent = msg;
+      }
+
+      // ---- 1. AI Online Health Check ----
+      async function checkAiOnline() {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 5000);
+          const res = await fetch(PING_URL, { method: 'GET', signal: ctrl.signal, cache: 'no-store' });
+          clearTimeout(t);
+          if (res.ok) {
+            els.aiStatusPill.className = 'status-pill online';
+            els.aiStatusText.textContent = 'AI พร้อมแปลแล้ว';
+            return true;
+          }
+        } catch (_) {}
+        els.aiStatusPill.className = 'status-pill offline';
+        els.aiStatusText.textContent = 'น้อง AI กำลังงีบ';
+        return false;
+      }
+
+      // ---- 2. Pet Profile Persistence ----
+      function loadProfile() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_PROFILE_KEY) || 'null');
+          if (saved && typeof saved === 'object') {
+            state.profile = {
+              species: saved.species || 'auto',
+              name: saved.name || '',
+              breed: saved.breed || '',
+            };
+          }
+        } catch (_) {}
+        els.petNameInput.value = state.profile.name;
+        els.petBreedInput.value = state.profile.breed;
+        updateProfileUI();
+      }
+
+      function saveProfile() {
+        state.profile.name = els.petNameInput.value.trim();
+        state.profile.breed = els.petBreedInput.value.trim();
+        try {
+          localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(state.profile));
+        } catch (_) {}
+        updateProfileUI();
+      }
+
+      function updateProfileUI() {
+        const { species, name, breed } = state.profile;
+        els.speciesPills.querySelectorAll('.species-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.species === species);
+        });
+        els.profileEmoji.textContent = species === 'แมว' ? '🐱' : species === 'สุนัข' ? '🐶' : '🐾';
+        if (name || breed || species !== 'auto') {
+          const parts = [];
+          if (name) parts.push(`น้อง${name}`);
+          if (species !== 'auto') parts.push(species);
+          if (breed) parts.push(breed);
+          els.profileSummaryTitle.textContent = parts.join(' • ');
+          els.profileSummaryMeta.textContent = 'แตะเพื่อแก้ไขข้อมูลน้อง';
+        } else {
+          els.profileSummaryTitle.textContent = 'ข้อมูลน้อง (ไม่บังคับ)';
+          els.profileSummaryMeta.textContent = 'แตะเพื่อใส่ชื่อ & สายพันธุ์ ช่วยให้แปลตรงนิสัยขึ้น';
+        }
+      }
+
+      // ---- 3. Media Processing (iPhone Photo & Video) ----
+      function fileToDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function compressImageElement(imgEl, maxDim = 1280, quality = 0.85) {
+        const w = imgEl.naturalWidth || imgEl.videoWidth || 800;
+        const h = imgEl.naturalHeight || imgEl.videoHeight || 800;
+        const scale = Math.min(1, maxDim / Math.max(w, h));
+        const cw = Math.max(1, Math.round(w * scale));
+        const ch = Math.max(1, Math.round(h * scale));
+        const c = document.createElement('canvas');
+        c.width = cw;
+        c.height = ch;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(imgEl, 0, 0, cw, ch);
+        return c.toDataURL('image/jpeg', quality);
+      }
+
+      function extractVideoStoryboard(videoEl) {
+        return new Promise((resolve, reject) => {
+          const dur = Number.isFinite(videoEl.duration) && videoEl.duration > 0 ? videoEl.duration : 4;
+          const times = [0.05, 0.32, 0.62, 0.90].map((r) => Math.min(dur - 0.05, Math.max(0.02, dur * r)));
+          const vw = videoEl.videoWidth || 720;
+          const vh = videoEl.videoHeight || 1280;
+          const cellMax = 640;
+          const scale = Math.min(1, cellMax / Math.max(vw, vh));
+          const cw = Math.max(120, Math.round(vw * scale));
+          const ch = Math.max(120, Math.round(vh * scale));
+
+          const grid = document.createElement('canvas');
+          grid.width = cw * 2;
+          grid.height = ch * 2;
+          const gctx = grid.getContext('2d');
+          gctx.fillStyle = '#111';
+          gctx.fillRect(0, 0, grid.width, grid.height);
+
+          let idx = 0;
+          const prevTime = videoEl.currentTime;
+          const wasPaused = videoEl.paused;
+          videoEl.pause();
+
+          const captureStep = () => {
+            if (idx >= times.length) {
+              videoEl.currentTime = prevTime;
+              if (!wasPaused) videoEl.play().catch(() => {});
+              resolve(grid.toDataURL('image/jpeg', 0.84));
+              return;
+            }
+            const onSeeked = () => {
+              videoEl.removeEventListener('seeked', onSeeked);
+              const col = idx % 2;
+              const row = Math.floor(idx / 2);
+              gctx.drawImage(videoEl, col * cw, row * ch, cw, ch);
+              // Subtle frame badge
+              gctx.fillStyle = 'rgba(0,0,0,0.55)';
+              gctx.fillRect(col * cw + 8, row * ch + 8, 54, 24);
+              gctx.fillStyle = '#fff';
+              gctx.font = 'bold 13px sans-serif';
+              gctx.fillText(`#${idx + 1}`, col * cw + 22, row * ch + 25);
+              idx += 1;
+              captureStep();
+            };
+            videoEl.addEventListener('seeked', onSeeked, { once: true });
+            try {
+              videoEl.currentTime = times[idx];
+            } catch (err) {
+              reject(err);
+            }
+          };
+
+          captureStep();
+        });
+      }
+
+      async function handleFileSelect(file) {
+        if (!file) return;
+        showNotice('');
+        clearResultView();
+
+        if (state.mediaUrl) {
+          URL.revokeObjectURL(state.mediaUrl);
+          state.mediaUrl = null;
+        }
+
+        const isVideo = file.type.startsWith('video/') || /\.(mov|mp4|m4v|webm)$/i.test(file.name);
+        state.mediaFile = file;
+        state.mediaType = isVideo ? 'video' : 'image';
+        state.mediaUrl = URL.createObjectURL(file);
+        state.preparedBase64 = null;
+        state.isStoryboard = false;
+        state.baseLandmarks = null;
+        state.trackedLandmarks = null;
+        state.prevGray = null;
+
+        els.dropzone.classList.add('hidden');
+        els.mediaStage.classList.add('active');
+        els.stageFooter.classList.add('active');
+
+        if (isVideo) {
+          els.previewImg.classList.add('hidden');
+          els.previewVideo.classList.remove('hidden');
+          els.previewVideo.src = state.mediaUrl;
+          els.previewVideo.load();
+          els.previewVideo.onloadeddata = () => {
+            syncCanvasSize();
+            try {
+              state.thumbDataUrl = compressImageElement(els.previewVideo, 240, 0.72);
+            } catch (_) {}
+          };
+          if (file.size > MAX_DIRECT_VIDEO_BYTES) {
+            showNotice(
+              `คลิปขนาด ${(file.size / 1024 / 1024).toFixed(1)} MB (ไฟล์ 4K/ขนาดใหญ่) ระบบจะดึงภาพต่อเนื่อง 4 เฟรมส่งให้ AI วิเคราะห์อัตโนมัติเพื่อให้ส่งไวบนมือถือครับ`,
+              'info'
+            );
+          }
+        } else {
+          els.previewVideo.classList.add('hidden');
+          els.previewVideo.pause();
+          els.previewImg.classList.remove('hidden');
+          els.previewImg.src = state.mediaUrl;
+          els.previewImg.onload = () => {
+            syncCanvasSize();
+            try {
+              state.thumbDataUrl = compressImageElement(els.previewImg, 240, 0.72);
+            } catch (_) {}
+          };
+        }
+
+        startRenderLoop();
+      }
+
+      function resetStage() {
+        stopRenderLoop();
+        if (state.mediaUrl) {
+          URL.revokeObjectURL(state.mediaUrl);
+          state.mediaUrl = null;
+        }
+        state.mediaFile = null;
+        state.mediaType = null;
+        state.preparedBase64 = null;
+        state.baseLandmarks = null;
+        state.trackedLandmarks = null;
+        state.prevGray = null;
+        els.mediaInput.value = '';
+        els.previewVideo.pause();
+        els.previewVideo.removeAttribute('src');
+        els.previewImg.removeAttribute('src');
+        els.mediaStage.classList.remove('active');
+        els.stageFooter.classList.remove('active');
+        els.dropzone.classList.remove('hidden');
+        showNotice('');
+        clearResultView();
+      }
+
+      function clearResultView() {
+        state.result = null;
+        els.resultWrap.classList.remove('show');
+      }
+
+      // ---- 4. Hybrid AR Motion Tracking Canvas & Optical Flow ----
+      function getActiveMediaRect() {
+        const el = state.mediaType === 'video' ? els.previewVideo : els.previewImg;
+        const stageRect = els.mediaStage.getBoundingClientRect();
+        const elRect = el.getBoundingClientRect();
+        const natW = state.mediaType === 'video' ? el.videoWidth : el.naturalWidth;
+        const natH = state.mediaType === 'video' ? el.videoHeight : el.naturalHeight;
+        if (!natW || !natH || !elRect.width || !elRect.height) {
+          return { x: 0, y: 0, w: stageRect.width, h: stageRect.height };
+        }
+        const scale = Math.min(elRect.width / natW, elRect.height / natH);
+        const drawW = natW * scale;
+        const drawH = natH * scale;
+        const offsetX = (elRect.left - stageRect.left) + (elRect.width - drawW) / 2;
+        const offsetY = (elRect.top - stageRect.top) + (elRect.height - drawH) / 2;
+        return { x: offsetX, y: offsetY, w: drawW, h: drawH };
+      }
+
+      function syncCanvasSize() {
+        const rect = els.mediaStage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const targetW = Math.max(1, Math.round(rect.width * dpr));
+        const targetH = Math.max(1, Math.round(rect.height * dpr));
+        if (els.arCanvas.width !== targetW || els.arCanvas.height !== targetH) {
+          els.arCanvas.width = targetW;
+          els.arCanvas.height = targetH;
+        }
+      }
+
+      function cloneLandmarks(lm) {
+        return JSON.parse(JSON.stringify(lm));
+      }
+
+      function getVideoGrayFrame(videoEl) {
+        const vw = videoEl.videoWidth;
+        const vh = videoEl.videoHeight;
+        if (!vw || !vh) return null;
+        const fw = state.flowW;
+        const fh = Math.max(60, Math.round((vh / vw) * fw));
+        if (state.flowCanvas.width !== fw || state.flowCanvas.height !== fh) {
+          state.flowCanvas.width = fw;
+          state.flowCanvas.height = fh;
+          state.flowH = fh;
+          state.prevGray = null;
+        }
+        flowCtx.drawImage(videoEl, 0, 0, fw, fh);
+        const data = flowCtx.getImageData(0, 0, fw, fh).data;
+        const gray = new Uint8Array(fw * fh);
+        for (let i = 0, j = 0; i < data.length; i += 4, j++) {
+          gray[j] = (data[i] * 77 + data[i + 1] * 150 + data[i + 2] * 29) >> 8;
+        }
+        return gray;
+      }
+
+      function updateOpticalFlow() {
+        if (state.mediaType !== 'video' || !state.baseLandmarks || !state.trackedLandmarks) return;
+        const v = els.previewVideo;
+        if (v.paused || v.ended || v.readyState < 2) return;
+
+        // If video looped back to start, re-anchor landmarks cleanly
+        if (state.lastVideoTime > 0 && v.currentTime < state.lastVideoTime - 0.4) {
+          state.trackedLandmarks = cloneLandmarks(state.baseLandmarks);
+          state.prevGray = null;
+        }
+        state.lastVideoTime = v.currentTime;
+
+        const currGray = getVideoGrayFrame(v);
+        if (!currGray) return;
+        if (!state.prevGray || state.prevGray.length !== currGray.length) {
+          state.prevGray = currGray;
+          return;
+        }
+
+        const fw = state.flowW;
+        const fh = state.flowH;
+        const patchR = 4;
+        const searchR = 5;
+        const keys = ['left_ear', 'right_ear', 'left_eye', 'right_eye', 'nose', 'mouth'];
+        let sumDx = 0;
+        let sumDy = 0;
+        let count = 0;
+
+        for (const k of keys) {
+          const pt = state.trackedLandmarks[k];
+          const basePt = state.baseLandmarks[k];
+          if (!pt || !basePt) continue;
+
+          const px = Math.round(pt.x * fw);
+          const py = Math.round(pt.y * fh);
+          if (px < patchR + searchR || px >= fw - patchR - searchR || py < patchR + searchR || py >= fh - patchR - searchR) {
+            continue;
+          }
+
+          let bestDx = 0;
+          let bestDy = 0;
+          let bestSad = Infinity;
+          let zeroSad = 0;
+
+          for (let dy = -searchR; dy <= searchR; dy++) {
+            for (let dx = -searchR; dx <= searchR; dx++) {
+              let sad = 0;
+              for (let wy = -patchR; wy <= patchR; wy += 2) {
+                const rowPrev = (py + wy) * fw;
+                const rowCurr = (py + dy + wy) * fw;
+                for (let wx = -patchR; wx <= patchR; wx += 2) {
+                  sad += Math.abs(state.prevGray[rowPrev + px + wx] - currGray[rowCurr + px + dx + wx]);
+                }
+              }
+              if (dx === 0 && dy === 0) zeroSad = sad;
+              if (sad < bestSad) {
+                bestSad = sad;
+                bestDx = dx;
+                bestDy = dy;
+              }
+            }
+          }
+
+          // Apply motion only if significant match improvement, with gentle spring back toward base to prevent drift
+          const moveDx = bestSad < zeroSad * 0.9 ? (bestDx / fw) * 0.65 : 0;
+          const moveDy = bestSad < zeroSad * 0.9 ? (bestDy / fh) * 0.65 : 0;
+          const springX = (basePt.x - pt.x) * 0.04;
+          const springY = (basePt.y - pt.y) * 0.04;
+
+          pt.x = Math.max(0.05, Math.min(0.95, pt.x + moveDx + springX));
+          pt.y = Math.max(0.05, Math.min(0.95, pt.y + moveDy + springY));
+
+          sumDx += moveDx + springX;
+          sumDy += moveDy + springY;
+          count++;
+        }
+
+        if (count > 0 && state.trackedLandmarks.face_box && state.baseLandmarks.face_box) {
+          const fb = state.trackedLandmarks.face_box;
+          const bfb = state.baseLandmarks.face_box;
+          fb.x = Math.max(0.02, Math.min(0.95 - fb.w, fb.x + (sumDx / count) + (bfb.x - fb.x) * 0.04));
+          fb.y = Math.max(0.02, Math.min(0.95 - fb.h, fb.y + (sumDy / count) + (bfb.y - fb.y) * 0.04));
+        }
+
+        state.prevGray = currGray;
+      }
+
+      function drawRoundedPill(ctx, x, y, text, bgColor, borderColor) {
+        ctx.save();
+        ctx.font = '700 11px "Noto Sans Thai", sans-serif';
+        const padX = 8;
+        const h = 22;
+        const tw = ctx.measureText(text).width;
+        const w = tw + padX * 2;
+        let rx = x - w / 2;
+        let ry = y - h / 2;
+
+        // Keep pill inside canvas bounds
+        const maxW = ctx.canvas.width / (Math.min(window.devicePixelRatio || 1, 2));
+        rx = Math.max(8, Math.min(maxW - w - 8, rx));
+        ry = Math.max(44, ry);
+
+        ctx.fillStyle = bgColor;
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(rx, ry, w, h, 11);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, rx + w / 2, ry + h / 2 + 0.5);
+        ctx.restore();
+      }
+
+      function renderARFrame(nowTs) {
+        syncCanvasSize();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const cw = els.arCanvas.width / dpr;
+        const ch = els.arCanvas.height / dpr;
+
+        arCtx.save();
+        arCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        arCtx.clearRect(0, 0, cw, ch);
+
+        const rect = getActiveMediaRect();
+
+        if (state.scanning) {
+          // Scanning laser + corner brackets
+          const elapsed = (nowTs - state.scanStartTs) / 1000;
+          const scanY = rect.y + ((Math.sin(elapsed * 2.4) + 1) / 2) * rect.h;
+
+          // Subtle dark tint + grid
+          const grad = arCtx.createLinearGradient(0, scanY - 38, 0, scanY + 38);
+          grad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+          grad.addColorStop(0.5, 'rgba(56, 189, 248, 0.34)');
+          grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+          arCtx.fillStyle = grad;
+          arCtx.fillRect(rect.x, scanY - 38, rect.w, 76);
+
+          arCtx.strokeStyle = '#38BDF8';
+          arCtx.lineWidth = 2.2;
+          arCtx.shadowColor = '#38BDF8';
+          arCtx.shadowBlur = 12;
+          arCtx.beginPath();
+          arCtx.moveTo(rect.x + 8, scanY);
+          arCtx.lineTo(rect.x + rect.w - 8, scanY);
+          arCtx.stroke();
+          arCtx.shadowBlur = 0;
+
+          // Pulsing target brackets
+          const bx = rect.x + rect.w * 0.2;
+          const by = rect.y + rect.h * 0.16;
+          const bw = rect.w * 0.6;
+          const bh = rect.h * 0.56;
+          drawBrackets(arCtx, bx, by, bw, bh, 'rgba(255, 255, 255, 0.85)', 20);
+        } else if (state.arEnabled && state.trackedLandmarks && state.result?.detected !== false) {
+          updateOpticalFlow();
+          drawLandmarksOverlay(arCtx, rect, state.trackedLandmarks, nowTs);
+        }
+
+        arCtx.restore();
+      }
+
+      function drawBrackets(ctx, x, y, w, h, color, len = 18) {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        // TL
+        ctx.moveTo(x, y + len); ctx.lineTo(x, y); ctx.lineTo(x + len, y);
+        // TR
+        ctx.moveTo(x + w - len, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + len);
+        // BL
+        ctx.moveTo(x, y + h - len); ctx.lineTo(x, y + h); ctx.lineTo(x + len, y + h);
+        // BR
+        ctx.moveTo(x + w - len, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w, y + h - len);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawLandmarksOverlay(ctx, rect, lm, nowTs = performance.now()) {
+        const pt = (p) => ({
+          x: rect.x + p.x * rect.w,
+          y: rect.y + p.y * rect.h,
+          label: p.label || '',
+        });
+
+        const le = pt(lm.left_ear);
+        const re = pt(lm.right_ear);
+        const ley = pt(lm.left_eye);
+        const rey = pt(lm.right_eye);
+        const nose = pt(lm.nose);
+        const mouth = pt(lm.mouth);
+        const fb = {
+          x: rect.x + lm.face_box.x * rect.w,
+          y: rect.y + lm.face_box.y * rect.h,
+          w: lm.face_box.w * rect.w,
+          h: lm.face_box.h * rect.h,
+        };
+
+        const pulse = 1 + Math.sin(nowTs / 260) * 0.16;
+
+        // 1. Face bounding brackets
+        drawBrackets(ctx, fb.x, fb.y, fb.w, fb.h, 'rgba(56, 189, 248, 0.88)', 16);
+
+        // 2. Facial motion mesh lines
+        ctx.save();
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.72)';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 4]);
+        const pairs = [
+          [le, ley], [re, rey], [le, re],
+          [ley, rey], [ley, nose], [rey, nose],
+          [ley, mouth], [rey, mouth], [nose, mouth],
+        ];
+        ctx.beginPath();
+        for (const [a, b] of pairs) {
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        // 3. Landmark nodes
+        const drawNode = (p, color, r = 5, ring = false) => {
+          ctx.save();
+          if (ring) {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.8;
+            ctx.globalAlpha = 0.55;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, r * 2.1 * pulse, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.restore();
+        };
+
+        drawNode(ley, '#38BDF8', 4, false);
+        drawNode(rey, '#38BDF8', 4, false);
+        drawNode(nose, '#FBBF24', 4.5, false);
+        drawNode(le, '#38BDF8', 5.5, true);
+        drawNode(re, '#38BDF8', 5.5, true);
+        drawNode(mouth, '#FF5A5F', 6, true);
+
+        // 4. Floating AR HUD Callout Pills for Ears & Mouth
+        if (le.label) {
+          drawRoundedPill(ctx, le.x, le.y - 22, `👂 ${le.label}`, 'rgba(14, 116, 144, 0.82)', 'rgba(186, 230, 253, 0.7)');
+        }
+        if (re.label && re.label !== le.label) {
+          drawRoundedPill(ctx, re.x, re.y - 22, `👂 ${re.label}`, 'rgba(14, 116, 144, 0.82)', 'rgba(186, 230, 253, 0.7)');
+        }
+        if (mouth.label) {
+          drawRoundedPill(ctx, mouth.x, mouth.y + 24, `👄 ${mouth.label}`, 'rgba(225, 29, 72, 0.84)', 'rgba(254, 205, 211, 0.75)');
+        }
+      }
+
+      function startRenderLoop() {
+        stopRenderLoop();
+        const tick = (ts) => {
+          renderARFrame(ts);
+          state.rafId = requestAnimationFrame(tick);
+        };
+        state.rafId = requestAnimationFrame(tick);
+      }
+
+      function stopRenderLoop() {
+        if (state.rafId) {
+          cancelAnimationFrame(state.rafId);
+          state.rafId = null;
+        }
+      }
+
+      // ---- 5. Analyze via n8n -> Local Antigravity ----
+      const SCAN_MESSAGES = [
+        'กำลังสแกนใบหน้าและปากน้อง...',
+        'กำลังจับตำแหน่งหูและแววตา...',
+        'กำลังวิเคราะห์ภาษากายและโทนเสียง...',
+        'กำลังถอดรหัสคำแปลภาษาหมาแมว...',
+      ];
+
+      function setScanning(on) {
+        state.scanning = on;
+        els.scanBanner.classList.toggle('active', on);
+        els.analyzeBtn.disabled = on;
+        els.analyzeBtnText.textContent = on ? 'กำลังวิเคราะห์...' : 'แปลภาษาน้องอีกครั้ง';
+        if (on) {
+          state.scanStartTs = performance.now();
+          let i = 0;
+          els.scanStatusText.textContent = SCAN_MESSAGES[0];
+          clearInterval(state.scanMsgTimer);
+          state.scanMsgTimer = setInterval(() => {
+            i = (i + 1) % SCAN_MESSAGES.length;
+            els.scanStatusText.textContent = SCAN_MESSAGES[i];
+          }, 2600);
+        } else {
+          clearInterval(state.scanMsgTimer);
+        }
+      }
+
+      async function analyzeCurrentMedia() {
+        if (!state.mediaFile) return;
+        showNotice('');
+        setScanning(true);
+
+        try {
+          let dataUrl = '';
+          let mimeType = 'image/jpeg';
+          let isStoryboard = false;
+
+          if (state.mediaType === 'image') {
+            dataUrl = compressImageElement(els.previewImg, 1280, 0.86);
+            mimeType = 'image/jpeg';
+          } else {
+            // Video
+            if (state.mediaFile.size <= MAX_DIRECT_VIDEO_BYTES) {
+              dataUrl = await fileToDataUrl(state.mediaFile);
+              mimeType = state.mediaFile.type || 'video/mp4';
+            } else {
+              dataUrl = await extractVideoStoryboard(els.previewVideo);
+              mimeType = 'image/jpeg';
+              isStoryboard = true;
+            }
+          }
+
+          const payload = {
+            media_base64: dataUrl,
+            mime_type: mimeType,
+            media_type: state.mediaType,
+            is_storyboard: isStoryboard,
+            pet_name: state.profile.name,
+            pet_species: state.profile.species,
+            pet_breed: state.profile.breed,
+          };
+
+          // Send as text/plain to avoid CORS preflight on iPhone Safari
+          const res = await fetch(ANALYZE_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+            body: JSON.stringify(payload),
+          });
+
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+
+          const data = await res.json();
+          if (!data || data.ok === false) {
+            throw new Error(data?.error || 'ไม่สามารถวิเคราะห์ไฟล์ได้');
+          }
+
+          state.result = data;
+          state.baseLandmarks = cloneLandmarks(data.landmarks);
+          state.trackedLandmarks = cloneLandmarks(data.landmarks);
+          state.prevGray = null;
+
+          renderResult(data);
+          saveToHistory(data);
+
+          if (state.mediaType === 'video') {
+            els.previewVideo.currentTime = 0;
+            els.previewVideo.play().catch(() => {});
+          }
+          showToast('แปลภาษาน้องเรียบร้อย! 🐾');
+        } catch (err) {
+          console.error(err);
+          const msg = String(err?.message || '');
+          if (msg.includes('Failed to fetch') || msg.includes('NetworkError') || msg.includes('502') || msg.includes('503')) {
+            showNotice('😴 น้อง AI กำลังงีบอยู่ (เครื่อง Mac หรือ n8n อาจยังไม่เปิด) ลองเช็กเครื่องแล้วกดใหม่อีกครั้งนะครับ', 'error');
+            els.aiStatusPill.className = 'status-pill offline';
+            els.aiStatusText.textContent = 'น้อง AI กำลังงีบ';
+          } else {
+            showNotice(`วิเคราะห์ไม่สำเร็จ: ${msg}`, 'error');
+          }
+        } finally {
+          setScanning(false);
+        }
+      }
+
+      // ---- 6. Render Results ----
+      function renderResult(data) {
+        els.resultWrap.classList.add('show');
+
+        // Confidence ring
+        const score = Math.max(0, Math.min(100, Number(data.confidence_score) || 75));
+        const circ = 207.35;
+        const offset = circ * (1 - score / 100);
+        els.confRingFg.style.strokeDashoffset = String(offset);
+        els.confRingFg.style.stroke = score >= 80 ? '#22B07D' : score >= 60 ? '#F59E0B' : '#FF7A59';
+        els.confPct.textContent = `${score}%`;
+
+        const petIco = data.pet_type === 'cat' ? '🐱' : data.pet_type === 'dog' ? '🐶' : '🐾';
+        els.resPetType.textContent = `${petIco} ${data.pet_type_th || 'สัตว์เลี้ยง'}`;
+        els.resBreed.textContent = data.breed_guess || 'ไม่ระบุสายพันธุ์';
+        els.resEmotion.textContent = `${data.emotion_emoji || '🐾'} ${data.emotion || 'กำลังสื่อสาร'}`;
+        els.resConfReason.textContent = data.confidence_reason || '';
+
+        // Fun mode
+        els.resFunVibe.textContent = data.fun_mode?.vibe_tag || 'สายอ้อนตัวจริง ✨';
+        els.resFunQuote.textContent = `“${data.fun_mode?.quote || '...'}”`;
+
+        // Behaviorist mode
+        els.resBehHeadline.textContent = data.behaviorist_mode?.headline || '-';
+        els.resBehDetail.textContent = data.behaviorist_mode?.detail || '-';
+        els.resCareTip.textContent = `💡 คำแนะนำ: ${data.behaviorist_mode?.care_tip || '-'}`;
+
+        // Cues grid
+        const partIcon = { mouth: '👄', ears: '👂', eyes: '👀', sound_or_body: '🎵' };
+        els.cuesGrid.innerHTML = '';
+        (data.cues || []).forEach((c) => {
+          const div = document.createElement('div');
+          div.className = 'cue-item';
+          div.innerHTML = `
+            <div class="cue-head">${partIcon[c.part] || '✨'} ${escapeHtml(c.label_th)}</div>
+            <div class="cue-status">${escapeHtml(c.status)}</div>
+            <div class="cue-meaning">${escapeHtml(c.meaning)}</div>
+          `;
+          els.cuesGrid.appendChild(div);
+        });
+
+        setMode(state.activeMode);
+        els.resultWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function setMode(mode) {
+        state.activeMode = mode;
+        const isFun = mode === 'fun';
+        els.modeFunBtn.classList.toggle('active', isFun);
+        els.modeBehBtn.classList.toggle('active', !isFun);
+        els.panelFun.classList.toggle('hidden', !isFun);
+        els.panelBeh.classList.toggle('hidden', isFun);
+      }
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // ---- 7. Share / Export Result Card PNG ----
+      async function exportResultCard() {
+        if (!state.result) return;
+        const data = state.result;
+        const W = 1080;
+        const H = 1350;
+        const c = document.createElement('canvas');
+        c.width = W;
+        c.height = H;
+        const ctx = c.getContext('2d');
+
+        // Pastel gradient background
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#FFF5EE');
+        bg.addColorStop(0.5, '#FFF9F5');
+        bg.addColorStop(1, '#F3EBFF');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Header brand
+        ctx.fillStyle = '#FF7A59';
+        ctx.font = '700 44px "Fredoka", sans-serif';
+        ctx.fillText('🐾 Pettalk AI', 64, 92);
+
+        ctx.fillStyle = '#7B6F6A';
+        ctx.font = '600 24px "Noto Sans Thai", sans-serif';
+        const modeLabel = state.activeMode === 'fun' ? 'โหมดพากย์เสียงสนุกๆ' : 'โหมดนักพฤติกรรมสัตว์';
+        ctx.fillText(modeLabel, 64, 130);
+
+        // Confidence badge top-right
+        ctx.fillStyle = '#E5F8F0';
+        ctx.beginPath();
+        ctx.roundRect(W - 290, 50, 226, 78, 39);
+        ctx.fill();
+        ctx.fillStyle = '#137955';
+        ctx.font = '700 32px "Fredoka", "Noto Sans Thai", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`มั่นใจ ${data.confidence_score}%`, W - 177, 100);
+        ctx.textAlign = 'left';
+
+        // Photo frame (rounded)
+        const fx = 64, fy = 166, fw = W - 128, fh = 680;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(fx, fy, fw, fh, 36);
+        ctx.clip();
+        ctx.fillStyle = '#1A1615';
+        ctx.fillRect(fx, fy, fw, fh);
+
+        const mediaEl = state.mediaType === 'video' ? els.previewVideo : els.previewImg;
+        const nw = state.mediaType === 'video' ? mediaEl.videoWidth : mediaEl.naturalWidth;
+        const nh = state.mediaType === 'video' ? mediaEl.videoHeight : mediaEl.naturalHeight;
+        if (nw && nh) {
+          const scale = Math.max(fw / nw, fh / nh);
+          const dw = nw * scale;
+          const dh = nh * scale;
+          const dx = fx + (fw - dw) / 2;
+          const dy = fy + (fh - dh) / 2;
+          ctx.drawImage(mediaEl, dx, dy, dw, dh);
+
+          // Draw AR landmarks onto exported card too!
+          if (state.arEnabled && state.trackedLandmarks && data.detected !== false) {
+            drawLandmarksOverlay(ctx, { x: dx, y: dy, w: dw, h: dh }, state.trackedLandmarks, performance.now());
+          }
+        }
+        ctx.restore();
+
+        // Bottom quote card
+        const qx = 64, qy = 882, qw = W - 128, qh = 376;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.shadowColor = 'rgba(45, 38, 36, 0.08)';
+        ctx.shadowBlur = 24;
+        ctx.beginPath();
+        ctx.roundRect(qx, qy, qw, qh, 34);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Emotion pill
+        const emoText = `${data.emotion_emoji || '🐾'} ${data.emotion || ''}`;
+        ctx.fillStyle = '#FFE9E1';
+        ctx.beginPath();
+        ctx.roundRect(qx + 36, qy + 34, 420, 56, 28);
+        ctx.fill();
+        ctx.fillStyle = '#F05E3D';
+        ctx.font = '700 28px "Noto Sans Thai", sans-serif';
+        ctx.fillText(emoText, qx + 62, qy + 72);
+
+        // Main text wrapped
+        const mainText =
+          state.activeMode === 'fun'
+            ? `“${data.fun_mode?.quote || ''}”`
+            : `${data.behaviorist_mode?.headline || ''}\n${data.behaviorist_mode?.detail || ''}`;
+
+        ctx.fillStyle = '#2D2624';
+        ctx.font = state.activeMode === 'fun' ? '800 40px "Noto Sans Thai", sans-serif' : '700 30px "Noto Sans Thai", sans-serif';
+        wrapCanvasText(ctx, mainText, qx + 36, qy + 150, qw - 72, state.activeMode === 'fun' ? 56 : 44, 4);
+
+        // Footer watermark
+        ctx.fillStyle = '#9E8F89';
+        ctx.font = '600 22px "Noto Sans Thai", sans-serif';
+        const petTag = state.profile.name ? `น้อง${state.profile.name} • ` : '';
+        ctx.fillText(`${petTag}${data.breed_guess || data.pet_type_th} • แปลโดย Pettalk AI`, qx + 36, qy + qh - 30);
+
+        const blob = await new Promise((res) => c.toBlob(res, 'image/png'));
+        if (!blob) return;
+
+        const file = new File([blob], `pettalk-${Date.now()}.png`, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'Pettalk — คำแปลภาษาน้อง',
+              text: data.fun_mode?.quote || data.emotion,
+            });
+            return;
+          } catch (_) {}
+        }
+
+        // Fallback download
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `pettalk-${Date.now()}.png`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('บันทึกการ์ดผลลัพธ์แล้ว! ✨');
+      }
+
+      function wrapCanvasText(ctx, text, x, y, maxW, lineH, maxLines) {
+        const paragraphs = String(text || '').split('\n');
+        let lineCount = 0;
+        for (const para of paragraphs) {
+          let line = '';
+          for (const ch of para) {
+            const test = line + ch;
+            if (ctx.measureText(test).width > maxW && line) {
+              ctx.fillText(line, x, y + lineCount * lineH);
+              lineCount++;
+              if (lineCount >= maxLines) return;
+              line = ch;
+            } else {
+              line = test;
+            }
+          }
+          if (line && lineCount < maxLines) {
+            ctx.fillText(line, x, y + lineCount * lineH);
+            lineCount++;
+          }
+        }
+      }
+
+      // ---- 8. History (localStorage) ----
+      function loadHistory() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || '[]');
+          state.history = Array.isArray(arr) ? arr : [];
+        } catch (_) {
+          state.history = [];
+        }
+        renderHistory();
+      }
+
+      function saveToHistory(data) {
+        const item = {
+          id: `h_${Date.now()}`,
+          ts: new Date().toISOString(),
+          petName: state.profile.name,
+          thumb: state.thumbDataUrl || '',
+          result: data,
+        };
+        state.history.unshift(item);
+        state.history = state.history.slice(0, 30);
+        try {
+          localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(state.history));
+        } catch (_) {
+          // If quota exceeded, drop thumbs from older entries
+          state.history = state.history.slice(0, 15).map((h, i) => (i > 5 ? { ...h, thumb: '' } : h));
+          try { localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(state.history)); } catch (__) {}
+        }
+        renderHistory();
+      }
+
+      function renderHistory() {
+        els.historyCount.textContent = String(state.history.length);
+        if (!state.history.length) {
+          els.historyContainer.innerHTML = `
+            <div class="card history-empty">
+              <div class="big-ico">🐾</div>
+              <div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px;">ยังไม่มีประวัติคำแปล</div>
+              <div style="font-size:12.5px;">ลองอัปโหลดรูปหรือคลิปน้องหมา-แมวในแท็บแรกได้เลยครับ</div>
+            </div>`;
+          return;
+        }
+
+        const list = document.createElement('div');
+        list.className = 'history-list';
+        state.history.forEach((item) => {
+          const r = item.result || {};
+          const dt = new Date(item.ts);
+          const timeStr = isNaN(dt.getTime())
+            ? ''
+            : dt.toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+          const card = document.createElement('div');
+          card.className = 'history-card';
+          card.innerHTML = `
+            ${item.thumb ? `<img class="history-thumb" src="${item.thumb}" alt="" />` : `<div class="history-thumb" style="display:grid;place-items:center;font-size:28px;">${r.emotion_emoji || '🐾'}</div>`}
+            <div class="history-info">
+              <div class="history-top">
+                <div class="history-title">${escapeHtml(item.petName ? `น้อง${item.petName} • ` : '')}${escapeHtml(r.emotion || 'คำแปล')}</div>
+                <span class="history-conf">${r.confidence_score || 0}%</span>
+              </div>
+              <div class="history-quote">“${escapeHtml(r.fun_mode?.quote || r.behaviorist_mode?.headline || '')}”</div>
+              <div class="history-time">${timeStr}</div>
+            </div>
+            <button type="button" class="history-del" title="ลบรายการ">✕</button>
+          `;
+
+          card.querySelector('.history-del').addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.history = state.history.filter((x) => x.id !== item.id);
+            localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(state.history));
+            renderHistory();
+            showToast('ลบรายการแล้ว');
+          });
+
+          card.addEventListener('click', () => {
+            switchTab('translate');
+            if (item.thumb) {
+              els.dropzone.classList.add('hidden');
+              els.mediaStage.classList.add('active');
+              els.stageFooter.classList.remove('active');
+              els.previewVideo.classList.add('hidden');
+              els.previewImg.classList.remove('hidden');
+              els.previewImg.src = item.thumb;
+              state.mediaType = 'image';
+            }
+            state.result = r;
+            state.baseLandmarks = r.landmarks ? cloneLandmarks(r.landmarks) : null;
+            state.trackedLandmarks = r.landmarks ? cloneLandmarks(r.landmarks) : null;
+            renderResult(r);
+            startRenderLoop();
+          });
+
+          list.appendChild(card);
+        });
+
+        els.historyContainer.innerHTML = '';
+        els.historyContainer.appendChild(list);
+      }
+
+      function switchTab(tab) {
+        const isTr = tab === 'translate';
+        els.tabTranslate.classList.toggle('active', isTr);
+        els.tabHistory.classList.toggle('active', !isTr);
+        document.querySelectorAll('.nav-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.tab === tab);
+        });
+      }
+
+      // ---- 9. Event Listeners ----
+      els.profileToggle.addEventListener('click', () => {
+        els.profileCard.classList.toggle('open');
+      });
+
+      els.speciesPills.addEventListener('click', (e) => {
+        const btn = e.target.closest('.species-btn');
+        if (!btn) return;
+        state.profile.species = btn.dataset.species;
+        saveProfile();
+      });
+
+      els.petNameInput.addEventListener('input', saveProfile);
+      els.petBreedInput.addEventListener('input', saveProfile);
+
+      els.dropzone.addEventListener('click', () => els.mediaInput.click());
+      els.changeMediaBtn.addEventListener('click', () => els.mediaInput.click());
+      els.newUploadBtn.addEventListener('click', () => {
+        resetStage();
+        els.mediaInput.click();
+      });
+      els.resetStageBtn.addEventListener('click', resetStage);
+
+      els.mediaInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (file) handleFileSelect(file);
+      });
+
+      els.arToggleBtn.addEventListener('click', () => {
+        state.arEnabled = !state.arEnabled;
+        els.arToggleBtn.classList.toggle('ar-on', state.arEnabled);
+        els.arToggleBtn.textContent = state.arEnabled ? '🎯 AR Tracking: เปิด' : '🎯 AR Tracking: ปิด';
+      });
+
+      els.analyzeBtn.addEventListener('click', analyzeCurrentMedia);
+      els.modeFunBtn.addEventListener('click', () => setMode('fun'));
+      els.modeBehBtn.addEventListener('click', () => setMode('behaviorist'));
+      els.shareCardBtn.addEventListener('click', exportResultCard);
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      els.clearHistoryBtn.addEventListener('click', () => {
+        if (!state.history.length) return;
+        state.history = [];
+        localStorage.removeItem(STORAGE_HISTORY_KEY);
+        renderHistory();
+        showToast('ล้างประวัติทั้งหมดแล้ว');
+      });
+
+      window.addEventListener('resize', syncCanvasSize);
+
+      // Init
+      loadProfile();
+      loadHistory();
+      checkAiOnline();
+    })();
+  </script>
+</body>
+</html>
